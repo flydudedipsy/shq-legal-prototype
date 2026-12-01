@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHQ Legal — Profile (Live Prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* navy identity band */
+.idb{position:relative;background:var(--navy);color:#fff;padding:calc(150 * var(--u) + 40px) var(--pad) 0;min-height:calc(670 * var(--u) + 40px);overflow:hidden}
+.idb::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 93px,rgba(255,255,255,.03) 93px 133px,transparent 133px 224px)}
+.idb-in{position:relative;max-width:1438px;margin:0 auto}
+.id{width:min(788px,100%);display:flex;flex-direction:column;gap:28px;padding-bottom:64px}
+.crumb{display:flex;gap:12px;font:400 14px/1.2 Poppins;color:rgba(255,255,255,.75)}.crumb a:hover{color:#fff}.crumb b{font-weight:500;color:#fff}
+.id h1{font:400 clamp(44px,calc(74 * var(--u)),74px)/1.1 Lora;letter-spacing:-2px}
+.id .role{font:400 clamp(18px,calc(22 * var(--u)),22px)/1.4 Poppins;color:var(--light-blue)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.acts a{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:10px;font:600 16px/22px Poppins;border:1px solid transparent;transition:background .25s,border-color .25s,transform .25s var(--ease-out)}
+.acts a:hover{transform:translateY(-2px)}
+.acts .pri{background:#fff;color:var(--navy)}.acts .pri:hover{background:#eef3fc}
+.acts .sec{border-color:rgba(255,255,255,.4);color:#fff}.acts .sec:hover{background:rgba(255,255,255,.1)}
+
+/* compact name bar: slides in under the menu once the navy band has scrolled away */
+.pbar{position:fixed;left:0;right:0;top:0;z-index:55;background:var(--navy);color:#fff;border-top:1px solid rgba(255,255,255,.12);box-shadow:0 10px 24px rgba(12,13,38,.18);
+  transform:translate3d(0,-110%,0);opacity:0;transition:transform .45s var(--ease-out),opacity .3s var(--ease-out),top .3s var(--ease-out);pointer-events:none}
+.pbar.on{transform:none;opacity:1;pointer-events:auto}
+.pbar-in{max-width:1438px;margin:0 auto;padding:12px var(--pad);display:flex;justify-content:space-between;align-items:center;gap:24px;box-sizing:content-box}
+.pbar .who{display:flex;align-items:center;gap:16px;min-width:0}
+.pbar img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:1.5px solid rgba(255,255,255,.35);flex:none}
+.pbar b{display:block;font:400 22px/1.2 Lora;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar span{display:block;font:300 14px/1.3 Poppins;color:var(--light-blue)}
+.pbar .acts{margin:0}
+.pbar .acts a span{display:inline;color:inherit;font:inherit}
+.pbar .acts a{padding:11px 18px}
+@media (max-width:640px){.pbar .acts a span.l{display:none}.pbar .acts a{padding:10px 12px}.pbar b{font-size:18px}}
+
+/* body: biography (pins) + portrait and credentials (scroll) */
+.body{padding:0 var(--pad) calc(150 * var(--u))}
+.body-in{max-width:1438px;margin:0 auto;display:grid;grid-template-columns:minmax(0,788px) minmax(0,520px);justify-content:space-between;gap:80px;align-items:start}
+.bio{position:sticky;padding-top:56px;display:flex;flex-direction:column;gap:30px}
+.bio h2{font:400 clamp(34px,calc(44 * var(--u)),44px)/1.2 Lora;letter-spacing:-1.5px;color:var(--ink)}.bio h2 em{font-style:italic}
+.bio .lede{font:400 clamp(19px,calc(23 * var(--u)),23px)/1.6 Poppins;letter-spacing:-.2px;color:var(--ink)}
+.bio .rest{display:flex;flex-direction:column;gap:30px}
+.bio .rest p{font:300 clamp(17px,calc(19 * var(--u)),19px)/1.75 Poppins;color:rgba(27,28,30,.55)}
+.side{display:flex;flex-direction:column;gap:72px}
+.portrait{margin-top:calc(-1 * (480 * var(--u) + 40px));aspect-ratio:520/660;border-radius:16px;overflow:hidden;background:#e7e9f0;box-shadow:0 30px 60px rgba(12,13,29,.18);position:relative;z-index:1}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.cred{display:flex;flex-direction:column;gap:18px}
+.cred h3{font:400 28px/1.25 Lora;letter-spacing:-.5px;color:var(--ink)}
+.cred ul{list-style:none;border-top:1px solid #e1e4ec}
+.cred li{border-bottom:1px solid #e1e4ec}
+.cred li>*{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;font:400 17px/1.5 Poppins}
+.cred li span{color:rgba(27,28,30,.82)}
+.cred li a{color:var(--navy);transition:padding .3s var(--ease-out)}
+.cred li a:hover{padding-left:6px}
+.cred li a svg{flex:none}
+
+/* more of our people */
+.more{border-top:1px solid #e1e4ec;padding:56px var(--pad)}
+.more-in{max-width:1438px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;gap:32px;align-items:center}
+.more a.pn{display:flex;flex-direction:column;gap:6px}
+.more a.pn small{font:500 12px/1 Poppins;letter-spacing:3px;color:var(--navy)}
+.more a.pn b{font:400 26px/1.25 Lora;color:var(--ink);transition:color .25s}.more a.pn:hover b{color:var(--navy)}
+.more a.pn span{font:400 15px Poppins;color:var(--muted)}
+.more a.pn.nx{text-align:right;align-items:flex-end}
+.more .all{padding:14px 22px;border:1px solid #cfd5e2;border-radius:10px;font:500 15px Poppins;color:var(--navy);transition:background .25s}.more .all:hover{background:var(--paper)}
+
+@media (max-width:1000px){
+  .body-in{grid-template-columns:1fr;gap:48px}.bio{position:static!important}
+  .side{order:-1}.portrait{margin-top:24px;max-width:420px}
+  .more-in{grid-template-columns:1fr 1fr}.more .all{grid-column:1/-1;grid-row:2;justify-self:center}
+}
+</style>
+</head>
+<body>
+<header class="hdr" id="hdr"></header>
+<main>
+<div class="pbar" id="pbar" aria-hidden="true"><div class="pbar-in"><div class="who"><img id="pbImg" alt=""><div><b id="pbName"></b><span id="pbTitle"></span></div></div><div class="acts" id="pbActs"></div></div></div>
+<section class="idb" id="idb"><div class="idb-in"><div class="id" id="id"></div></div></section>
+<section class="body"><div class="body-in">
+  <article class="bio" id="bio"></article>
+  <aside class="side" id="side"></aside>
+</div></section>
+<nav class="more" id="more" aria-label="More of our people"></nav>
+<section class="ip" id="insights"></section>
+</main>
+<footer class="ft" id="ft"></footer>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="shared.js"></script>
+<script src="people-data.js"></script>
+<script src="insights.js"></script>
+<script>
+(function(){
+  const S=SHQ, P=SHQ_PEOPLE, clamp=S.clamp;
+  const slug=(new URLSearchParams(location.search).get('p')||'gbeminiyi').toLowerCase();
+  const i=Math.max(0,P.findIndex(p=>p.slug===slug)), p=P[i], prev=P[(i-1+P.length)%P.length], next=P[(i+1)%P.length];
+  document.title='SHQ Legal — '+p.name+' (Live Prototype)'; (new Image()).src=p.img;
+  S.header('people'); S.footer();
+  const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  // practice areas and sectors with a page of their own are links (navy); the rest are for reading (grey)
+  const PRACTICE=['Capital Markets Advisory (Equity & Debt)','Financial Services','Corporate & Commercial Advisory','Employment','Mergers, Acquisitions & Restructuring','Fintech & Digital Assets','Real Estate & Infrastructure','Regulatory & Government Relations'];
+  const SECTOR=['Energy & Power','Financial Services','Infrastructure','Mining & Quarrying','Manufacturing','Public Administration & Defence','Transportation & Logistics','Wholesale & Retail','Agriculture','Entertainment & Media','Consulting & Professional Services','Technology & Fintech','Beauty & Cosmetics'];
+  const ARR='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  document.getElementById('id').innerHTML='<div class="crumb"><a href="index.html">Home</a><span>/</span><a href="our-people.html">Our People</a><span>/</span><b>'+esc(p.name)+'</b></div>'+
+    '<h1>'+esc(p.name)+'</h1><span class="role">'+esc(p.title)+'</span><div class="acts">'+
+    (p.email?'<a class="pri" href="mailto:'+p.email+'"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 4.5h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.5"/><path d="M3 5.5l7 5.2 7-5.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Email</a>':'')+(p.linkedin?'<a class="sec" href="'+p.linkedin+'" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 2.5h9a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3Z" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 8.5v5M6.5 6.2v.1M9.5 13.5v-2.9c0-1.2.8-2.1 1.9-2.1 1.1 0 1.6.8 1.6 2v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>LinkedIn</a>':'')+'</div>';
+  const first=p.name.split(' ')[0];
+  document.getElementById('bio').innerHTML='<h2>About <em>'+esc(p.name)+'</em></h2><p class="lede">'+esc(p.bio[0])+'</p><div class="rest" id="rest">'+p.bio.slice(1).map(b=>'<p>'+esc(b)+'</p>').join('')+'</div>';
+  const list=(title,items,kind)=>!items.length?'':'<section class="cred" data-rv><h3>'+title+'</h3><ul>'+items.map(t=>{
+      const href=kind==='p'&&PRACTICE.includes(t)?'practice-areas.html':kind==='s'&&SECTOR.includes(t)?'index.html#industries':null;
+      return '<li>'+(href?'<a href="'+href+'"><span style="color:inherit">'+esc(t)+'</span>'+ARR+'</a>':'<span>'+esc(t)+'</span>')+'</li>'; }).join('')+'</ul></section>';
+  document.getElementById('side').innerHTML='<div class="portrait"><img src="'+p.img+'" alt="'+esc(p.name)+'"></div>'+
+    list('Practice Areas',p.practice,'p')+list('Sectors',p.sectors,'s')+list('Education',p.edu)+list('Professional Membership',p.mem)+list('Professional Certification',p.cert);
+  document.getElementById('more').innerHTML='<div class="more-in"><a class="pn" href="profile.html?p='+prev.slug+'"><small>← PREVIOUS</small><b>'+esc(prev.name)+'</b><span>'+esc(prev.title)+'</span></a>'+
+    '<a class="all" href="our-people.html">All of Our People</a><a class="pn nx" href="profile.html?p='+next.slug+'"><small>NEXT →</small><b>'+esc(next.name)+'</b><span>'+esc(next.title)+'</span></a></div>';
+  // compact name bar content
+  document.getElementById('pbImg').src=p.img; document.getElementById('pbName').textContent=p.name; document.getElementById('pbTitle').textContent=p.title;
+  document.getElementById('pbActs').innerHTML=document.querySelector('#id .acts').innerHTML.replace(/>(Email|LinkedIn)</g,'><span class="l">$1</span><');
+  SHQ_INSIGHTS(document.getElementById('insights'));
+  S.smooth(); S.headroom('#idb'); S.reveals();
+
+  /* ---------- Biography pins once its last line is in view; the reading reveal finishes just before it pins ----------
+     The column scrolls normally until its bottom reaches the bottom of the screen (or, if it is short, until it reaches
+     the header), then stays put while the credentials keep scrolling. The ink reveal is timed off that same pin point. */
+  const bio=document.getElementById('bio'), rest=document.getElementById('rest');
+  const HEADER=112, GAP=32;   // room for the compact name bar above the pinned biography
+  function pinTop(){ return Math.min(HEADER, innerHeight-bio.offsetHeight-GAP); }
+  function setPin(){ bio.style.top=pinTop()+'px'; }
+  setPin(); addEventListener('resize',setPin);
+  /* Reading reveal: starts as the paragraphs enter the screen and is spread across the whole stretch in which the
+     column stays pinned, so it keeps darkening line by line while the credentials scroll past and reaches the last
+     line just before the column lets go. A biography that never pins (shorter credentials) reveals over its own scroll. */
+  const docTop=el=>el.getBoundingClientRect().top+scrollY;
+  const bodyIn=document.querySelector('.body-in');
+  // measured from the static layout (the pinned column's live position would move the target while scrolling)
+  let R=[0,1];
+  function measureRange(){
+    const vh=innerHeight, base=docTop(bodyIn), restTop=base+rest.offsetTop;
+    const start=restTop-vh*0.85;                                                  // first line nears the lower part of the screen
+    const unpin=base+bodyIn.offsetHeight-bio.offsetHeight-pinTop();               // scroll at which the column lets go
+    const natural=restTop+rest.offsetHeight-vh*0.55;                              // last line reaches mid-screen (no pin)
+    let end=unpin>natural?unpin-vh*0.12:natural;
+    if(end-start<vh*0.6) end=start+vh*0.6;
+    R=[start,end];
+  }
+  addEventListener('resize',measureRange);
+  function startInk(){ measureRange(); S.ink(rest,{from:[27,28,30],lo:0.55,progress:()=>(scrollY-R[0])/(R[1]-R[0])}); }
+  if(document.fonts) document.fonts.ready.then(()=>{ setPin(); startInk(); }); else startInk();
+  /* show the bar once the band has gone; it sits under the menu when the menu is showing, at the very top when it hides */
+  const pbar=document.getElementById('pbar'), idb=document.getElementById('idb'), hdr=document.getElementById('hdr');
+  function bar(){ const past=idb.getBoundingClientRect().bottom < 90; pbar.classList.toggle('on',past); pbar.setAttribute('aria-hidden',past?'false':'true');
+    pbar.style.top=(hdr.classList.contains('hidden')?0:hdr.offsetHeight)+'px'; }
+  S.onScroll(bar); new MutationObserver(bar).observe(hdr,{attributes:true,attributeFilter:['class']});
+  S.nexusPopup();
+})();
+</script>
+</body>
+</html>

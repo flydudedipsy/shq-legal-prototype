@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHQ Legal — Practice Areas (Live Prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* ===== 01 Hero ===== */
+.hero{position:relative;height:calc(900 * var(--u));min-height:620px;background:#1b1c1e;color:#fff;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%}
+.hero .g1{position:absolute;inset:0;background:linear-gradient(90deg,rgba(27,28,30,.9),rgba(27,28,30,.62) 50%,rgba(27,28,30,.2))}
+.hero .g2{position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(180deg,rgba(27,28,30,0),rgba(27,28,30,.8))}
+.hero-copy{position:absolute;left:var(--pad);top:calc(293 * var(--u) + 40px);width:min(883px,calc(100% - 2*var(--pad)));display:flex;flex-direction:column;gap:40px}
+.hero-copy .eyebrow{color:var(--light-blue)}
+.hero h1{font:400 clamp(42px,calc(84 * var(--u)),84px)/1.12 Lora;letter-spacing:-2.5px}
+.hero p{max-width:640px;font:300 clamp(17px,calc(22 * var(--u)),22px)/1.6 Poppins;color:#f1f4fb}
+
+/* ===== 02 Practice stage: pinned; vertical scroll moves through the list ===== */
+.pa{position:relative;background:var(--navy);color:#fff}
+.pa-stage{position:sticky;top:0;height:100vh;min-height:720px;overflow:hidden;display:flex;flex-direction:column}
+.pa-atm{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(1300px 900px at -8% -14%,rgba(98,118,214,.45),transparent 62%),
+             radial-gradient(1100px 720px at 108% 110%,rgba(78,98,200,.32),transparent 60%),
+             repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 93px,rgba(255,255,255,.02) 93px 133px,transparent 133px 224px)}
+.pa-head{position:relative;padding:calc(96px + 1vh) var(--pad) 0}
+.pa-head .rule{height:1px;background:rgba(255,255,255,.18)}
+.pa-head .eyebrow{display:block;margin-top:18px;color:var(--light-blue);font-size:13px}
+.pa-view{position:relative;flex:1;display:flex;align-items:center}
+.pa-track{display:flex;align-items:center;gap:24px;padding-left:var(--pad);will-change:transform}
+.card{position:relative;flex:none;height:min(568px,calc(100vh - 290px));border-radius:16px;overflow:hidden;cursor:pointer;
+  width:360px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);
+  transition:width .9s var(--ease-out),height .9s var(--ease-out),background-color .7s var(--ease-out),border-color .7s var(--ease-out),box-shadow .9s var(--ease-out),opacity .6s var(--ease-out)}
+.card.on{width:min(900px,calc(100vw - 2 * var(--pad) - 380px));background:#fff;border-color:#fff;box-shadow:0 30px 80px rgba(8,10,40,.35);cursor:default}
+.card:not(.on){height:min(320px,calc(100vh - 460px))}
+.card:not(.on):hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4)}
+.card .in{position:absolute;inset:0;display:flex}
+/* compact face */
+.card .face{position:absolute;inset:0;padding:28px;display:flex;flex-direction:column;justify-content:center;gap:24px;transition:opacity .45s var(--ease-out)}
+.card .face h3{font:600 28px/1.2 Lora;letter-spacing:-.5px}
+.card .face p{font:400 15px/1.55 Poppins;color:rgba(255,255,255,.82);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.card.on .face{opacity:0;pointer-events:none}
+/* expanded face */
+.card .full{position:absolute;inset:0;display:flex;gap:0;padding:41px;opacity:0;pointer-events:none;transition:opacity .5s var(--ease-out)}
+.card.on .full{opacity:1;pointer-events:auto;transition-delay:.28s}
+.full .tx{flex:1;display:flex;flex-direction:column;gap:18px;padding-right:36px;color:var(--ink);min-width:0}
+.full h3{font:600 clamp(30px,calc(42 * var(--u)),42px)/1.15 Lora;letter-spacing:-1px}
+.full .sum{font:400 17px/1.6 Poppins;color:#3a3f4e;max-width:380px}
+.full .sub{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+.full .sub b{font:500 11px/1.2 Poppins;letter-spacing:3px;color:var(--navy)}
+.full .sub ul{list-style:none;display:flex;flex-direction:column;gap:8px;font:400 14px/1.45 Poppins;color:#3a3f4e}
+.full .ph{flex:0 0 45%;position:relative;border-radius:12px;overflow:hidden}
+.full .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.4s var(--ease-out)}
+.card.on .full .ph img{transform:scale(1)}
+.full .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(38,44,96,0) 55%,rgba(38,44,96,.35))}
+.go{position:absolute;width:56px;height:56px;border-radius:50%;background:#fff;border:1px solid rgba(38,44,96,.2);display:grid;place-items:center;color:var(--navy);transition:transform .25s var(--ease-out),background-color .25s}
+.full .go{right:18px;bottom:18px;z-index:1}
+.face .go{position:static;width:48px;height:48px}
+.go:hover{transform:translate(2px,-2px)}
+/* text inside the expanded card staggers in */
+.full .tx>*{opacity:0;transform:translate3d(0,14px,0);transition:opacity .55s var(--ease-out),transform .7s var(--ease-out)}
+.card.on .full .tx>*{opacity:1;transform:none}
+.card.on .full .tx>:nth-child(1){transition-delay:.32s}.card.on .full .tx>:nth-child(2){transition-delay:.42s}.card.on .full .tx>:nth-child(3){transition-delay:.52s}
+
+.pa-foot{position:relative;display:flex;align-items:center;gap:48px;padding:0 var(--pad) max(36px,4vh)}
+.segs{flex:1;display:flex;gap:8px}
+.seg{position:relative;flex:1;height:4px;border:0;padding:0;border-radius:4px;background:rgba(255,255,255,.18);cursor:pointer;overflow:hidden}
+.seg::before{content:"";position:absolute;left:-8px;right:-8px;top:-12px;bottom:-12px}
+.seg i{position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.arrows{display:flex;gap:12px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .25s,opacity .25s}
+.arrows button:hover{background:rgba(255,255,255,.1)}
+.arrows button:disabled{opacity:.3;cursor:default;background:none}
+.auto{display:flex;align-items:center;gap:10px;font:500 12px/1 Poppins;letter-spacing:2px;color:rgba(255,255,255,.55);white-space:nowrap}
+.auto .ring{width:18px;height:18px}
+.auto .ring circle{fill:none;stroke-width:2}
+.auto .ring .bg{stroke:rgba(255,255,255,.2)}
+.auto .ring .fg{stroke:#fff;stroke-dasharray:50.27;stroke-dashoffset:50.27;transform:rotate(-90deg);transform-origin:50% 50%}
+
+/* ===== 03 Discover more ===== */
+.dm{padding:calc(140 * var(--u)) var(--pad) calc(120 * var(--u));display:flex;flex-direction:column;gap:64px}
+.dm-h{display:flex;align-items:center;gap:32px}
+.dm-h span{font:italic 400 40px/1.2 Lora;color:var(--ink)}
+.dm-h i{flex:1;height:1px;background:var(--rule)}
+.dm-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dcard{display:flex;flex-direction:column;gap:32px}
+.dcard .im{aspect-ratio:709/440;border-radius:16px;overflow:hidden}
+.dcard .im img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease-out)}
+.dcard:hover .im img{transform:scale(1.04)}
+.dcard h3{font:400 clamp(32px,calc(44 * var(--u)),44px)/1.2 Lora;color:var(--ink)}
+.dcard p{margin-top:16px;font:300 20px/1.6 Poppins;color:rgba(27,28,30,.75)}
+.dcard .l{margin-top:16px;display:inline-flex;align-items:center;gap:8px;font:600 18px/1.6 Poppins;color:var(--navy)}
+
+/* ===== 04 Newsletter (approved homepage section) ===== */
+.news{padding:calc(120 * var(--u)) var(--pad)}
+.npanel{position:relative;max-width:1439px;margin:0 auto;background:var(--navy);border-radius:24px;overflow:hidden;padding:48px calc(120 * var(--u));display:flex;flex-direction:column;gap:40px;align-items:center;color:#fff}
+.npanel .stripes{position:absolute;inset:0;opacity:.05;background:repeating-linear-gradient(90deg,#d9d9d9 0 1px,transparent 1px 98px,rgba(217,217,217,.2) 98px 138px,transparent 138px 196px)}
+.npanel .h{position:relative;text-align:center;display:flex;flex-direction:column;gap:24px}
+.npanel h2{font:500 clamp(30px,calc(56 * var(--u)),56px)/1.2 Lora;letter-spacing:-2px}
+.npanel h2 em{font-style:italic}
+.npanel p{font:300 17px/1.6 Poppins;color:rgba(255,255,255,.8)}
+.nform{position:relative;width:min(933px,100%);display:flex;flex-direction:column;align-items:center;gap:32px}
+.field{width:100%;background:#fff;border-radius:16px;padding:8px 8px 8px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.field input{flex:1;min-width:0;border:0;outline:none;font:400 20px/24px Poppins;color:var(--ink);background:none}
+.field .btn{padding:16px 24px;font-weight:500;line-height:41px}
+.consent{display:flex;gap:13px;align-items:center;font:300 14px/19px Poppins;color:#d4e8ff;cursor:pointer}
+.consent input{appearance:none;width:20px;height:20px;border:1px solid var(--ice);border-radius:3px;cursor:pointer;flex:none;display:grid;place-items:center}
+.consent input:checked{background:var(--ice)}
+.consent input:checked::after{content:"";width:10px;height:6px;border-left:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(-45deg) translate(1px,-1px)}
+.nmsg{min-height:20px;font:400 14px Poppins;color:var(--ice)}
+
+/* ===== Mobile: the stage becomes a simple list ===== */
+@media (max-width:900px){
+  .pa{height:auto!important}
+  .pa-stage{position:relative;height:auto;min-height:0;overflow:visible;padding-bottom:48px}
+  .pa-head{padding-top:64px}
+  .pa-view{display:block;padding:32px var(--pad) 0}
+  .pa-track{flex-direction:column;align-items:stretch;padding:0;transform:none!important}
+  .card,.card.on,.card:not(.on){width:auto;height:auto;background:#fff;border-color:#fff;cursor:default}
+  .card .in{position:relative}.card .face{display:none}
+  .card .full{position:relative;opacity:1;pointer-events:auto;flex-direction:column-reverse;gap:24px;padding:20px}
+  .card .full .tx>*{opacity:1;transform:none}
+  .full .tx{padding:0}.full .ph{flex:none;aspect-ratio:4/3}
+  .pa-foot{display:none}
+  .dm-cards{grid-template-columns:1fr}
+  .field{flex-direction:column;align-items:stretch;padding:8px}.field input{padding:12px}
+}
+@media (prefers-reduced-motion:reduce){.card,.card .face,.card .full,.full .tx>*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hdr" id="hdr"></header>
+<main>
+<section class="hero" aria-label="Practice areas">
+  <img src="img/pa/hero.jpg" alt="A lawyer reviewing and signing documents at his desk">
+  <div class="g1"></div><div class="g2"></div>
+  <div class="hero-copy">
+    <span class="eyebrow">SHQ LEGAL PRACTICE AREAS</span>
+    <h1>The Full Weight of Corporate Law, Applied with Precision.</h1>
+    <p>We operate in practice areas covering the transactions, regulations and decisions that shape modern business in Nigeria and across Africa.</p>
+  </div>
+</section>
+
+<!-- 02 Practice areas: scroll down to move to the next, up to go back; idles forward on its own -->
+<section class="pa" id="areas" aria-label="Our practice areas">
+  <div class="pa-stage" id="stage">
+    <div class="pa-atm" aria-hidden="true"></div>
+    <div class="pa-head"><div class="rule"></div><span class="eyebrow">OUR PRACTICE AREAS</span></div>
+    <div class="pa-view"><div class="pa-track" id="track"></div></div>
+    <div class="pa-foot">
+      <div class="segs" id="segs" role="tablist" aria-label="Practice areas"></div>
+      <span class="auto" id="auto" aria-hidden="true"><svg class="ring" viewBox="0 0 20 20"><circle class="bg" cx="10" cy="10" r="8"/><circle class="fg" id="ring" cx="10" cy="10" r="8"/></svg><span id="autoLabel">AUTO</span></span>
+      <div class="arrows"><button id="prev" aria-label="Previous practice area"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M15 10H5m4-4-4 4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="next" aria-label="Next practice area"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 10h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="dm" aria-label="Discover more">
+  <div class="dm-h" data-rv><span>Discover More</span><i></i></div>
+  <div class="dm-cards" data-rg>
+    <a href="index.html#industries" class="dcard" data-rv><div class="im"><img src="img/pa/sectors.jpg" alt="" loading="lazy"></div><div><h3>Sectors</h3><p>Read about the industries we serve.</p><span class="l">Our Sectors <span class="a"></span></span></div></a>
+    <a href="index.html#insights" class="dcard" data-rv><div class="im"><img src="img/pa/resources.jpg" alt="" loading="lazy"></div><div><h3>Resources</h3><p>View our latest publications, deals, and insights.</p><span class="l">Our Resources <span class="a"></span></span></div></a>
+  </div>
+</section>
+
+<section class="news" id="newsletter">
+  <div class="npanel" data-rv>
+    <div class="stripes"></div>
+    <div class="h"><h2>Empower your decisions with <em>confidence</em>.</h2><p>Join a community of businesses and high-net-worth individuals receiving expert legal insight, regulatory alerts and market intelligence.</p></div>
+    <form class="nform" id="nexus" novalidate>
+      <div class="field"><input id="email" type="email" placeholder="Enter Email Address *" aria-label="Email address"><button class="btn" type="submit">Subscribe to Nexus by SHQ Legal</button></div>
+      <label class="consent"><input type="checkbox" id="agree"> I agree to receive Nexus and consent to the processing of my data under the Privacy Policy. *</label>
+      <p class="nmsg" id="nmsg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="ft" id="ft"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="shared.js"></script>
+<script>
+(function(){
+  const S=SHQ, clamp=S.clamp;
+  S.header('practice'); S.footer();
+  document.querySelectorAll('.dcard .a').forEach(a=>a.outerHTML=S.ARROW_NE);
+
+  const P=[
+   ['Capital Markets Advisory (Equity &amp; Debt)','Advising issuers, sponsors and institutions on equity and debt transactions across Nigeria’s capital markets.',['Equity Capital Markets','Debt Capital Markets','Securitisation &amp; Structured Finance','Collective Investment Schemes &amp; Funds','Regulatory Compliance &amp; SEC Engagement']],
+   ['Financial Services','Advising banks, lenders, asset managers, insurers and market participants across Nigeria’s financial services landscape.',['Banking &amp; Lending Transactions','Financial Services Regulation &amp; Licensing','Asset &amp; Investment Management','Insurance &amp; Reinsurance','Consumer Credit &amp; Digital Lending Regulation','Financial Markets Infrastructure &amp; Benchmarks']],
+   ['Corporate &amp; Commercial Advisory','Partnering with local and international clients through the routine and the exceptional in their business activities.',['Company Formation &amp; Corporate Structuring','Corporate Governance &amp; Company Secretarial Advisory','Commercial Contracts','Foreign Investment &amp; Market Entry','Tax Advisory','Regulatory Compliance Programmes']],
+   ['Employment','Helping employers cut through the complexities of today’s rapidly evolving talent marketplace.',['Employment Contracts &amp; Workplace Policies','Executive Employment &amp; Incentives','Workforce Restructuring &amp; Redundancy','Disputes, Discipline &amp; Investigations','Immigration &amp; Expatriate Employment']],
+   ['Mergers, Acquisitions &amp; Restructuring','Guiding buyers, sellers and boards through complex M&amp;A transactions and corporate reorganisations, end to end.',['Private M&amp;A: Acquisitions &amp; Disposals','Public M&amp;A &amp; Significant Stake Transactions','Due Diligence','Corporate Restructuring &amp; Reorganisations','Joint Ventures &amp; Strategic Alliances','Merger Control &amp; Regulatory Approvals']],
+   ['Fintech &amp; Digital Assets','Helping fintechs, digital asset businesses and their investors build compliant products in one of Africa’s most dynamic markets.',['Licensing &amp; Regulatory Strategy','Payments &amp; Open Banking','Digital Assets &amp; Virtual Asset Service Providers','Fintech Investment &amp; Venture Transactions','Data Protection &amp; Cybersecurity for Fintechs']],
+   ['Real Estate &amp; Infrastructure','Expert advisory, due diligence and documentation for property transactions, developments and infrastructure projects.',['Property Acquisitions &amp; Disposals','Real Estate Development','Real Estate Finance','Leasing &amp; Asset Management','Co-Ownership &amp; Investment Structures','Infrastructure &amp; Construction']],
+   ['Regulatory &amp; Government Relations','Managing the licences, approvals and regulator relationships on which regulated businesses depend.',['Licensing, Permits &amp; Approvals','Regulatory Compliance Audits &amp; Risk Assessment','Government &amp; Stakeholder Engagement','Investigations &amp; Enforcement Response','Legislative &amp; Policy Monitoring','Public Sector Contracts &amp; Procurement']]];
+  const N=P.length, ARR='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const track=document.getElementById('track'), segs=document.getElementById('segs');
+  track.innerHTML=P.map((p,i)=>'<article class="card" data-i="'+i+'" tabindex="0" aria-label="'+p[0].replace(/&amp;/g,'and')+'"><div class="in">'+
+     '<div class="face"><h3>'+p[0]+'</h3><p>'+p[1]+'</p><span class="go">'+ARR+'</span></div>'+
+     '<div class="full"><div class="tx"><h3>'+p[0]+'</h3><p class="sum">'+p[1]+'</p><div class="sub"><b>SUB-PRACTICES</b><ul>'+p[2].map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>'+
+     '<div class="ph"><img src="img/pa/'+(i+1)+'.jpg" alt="" loading="'+(i<2?'eager':'lazy')+'"><a href="#" class="go" aria-label="Open '+p[0].replace(/&amp;/g,'and')+'">'+ARR+'</a></div></div>'+
+     '</div></article>').join('');
+  segs.innerHTML=P.map((p,i)=>'<button class="seg" role="tab" aria-label="'+p[0].replace(/&amp;/g,'and')+'"><i></i></button>').join('');
+  const cards=[...track.children], segEls=[...segs.children], fills=segEls.map(s=>s.firstChild);
+
+  S.smooth(); S.headroom('.hero'); S.reveals();
+
+  /* ---------- Scroll-driven stage ----------
+     The section is (N steps × STEP) taller than the screen; the stage stays pinned while you scroll through it.
+     Each STEP of scroll moves to the next practice area; scrolling up moves back the same way. */
+  const sec=document.getElementById('areas'), stage=document.getElementById('stage');
+  const desk=()=>innerWidth>900 && !S.reduce;
+  const STEP=()=>Math.max(420,innerHeight*0.7);
+  function size(){ sec.style.height=desk()? (innerHeight+STEP()*(N-1)+innerHeight*0.25)+'px' : ''; }
+  size(); addEventListener('resize',()=>{ size(); place(cur,true); });
+  const progress=()=>{ const top=sec.getBoundingClientRect().top; return clamp(-top/STEP(),0,N-1); };   // 0 … N-1, fractional
+  const pinned=()=>{ const r=sec.getBoundingClientRect(); return r.top<=1 && r.bottom>=innerHeight-1; };
+  let cur=-1;
+  function place(i,force){
+    if(i===cur && !force) return; cur=i;
+    cards.forEach((c,k)=>{ c.classList.toggle('on',k===i); c.setAttribute('aria-current',k===i?'true':'false'); });
+    // slide the track so the active card sits at the left margin; collapsed widths are fixed so the offset is exact
+    const gap=24, small=360; track.style.transition='transform 1s var(--ease-out)';
+    if(desk()) track.style.transform='translate3d('+(-i*(small+gap))+'px,0,0)';
+    document.getElementById('prev').disabled=i===0; document.getElementById('next').disabled=i===N-1;
+  }
+  function paintSegs(p){ fills.forEach((f,k)=>{ f.style.transform='scaleX('+clamp(p-k+1,0,1).toFixed(3)+')'; }); }
+  // scroll position for a given step (used by arrows, segments, card clicks and the idle advance)
+  const yFor=i=>sec.getBoundingClientRect().top+scrollY+i*STEP()+2;
+  const goTo=i=>{ i=clamp(i,0,N-1); const y=yFor(i); if(S.lenis) S.lenis.scrollTo(y,{duration:1.2}); else scrollTo({top:y,behavior:'smooth'}); };
+
+  let lastAct=performance.now();
+  function idleReset(){ lastAct=performance.now(); }
+  S.onScroll(()=>{ if(!desk()) return; const p=progress(); place(Math.round(p)); paintSegs(p); idleReset(); });
+  if(desk()){ place(0,true); paintSegs(0); } else cards.forEach(c=>c.classList.add('on'));
+
+  document.getElementById('prev').addEventListener('click',()=>goTo(cur-1));
+  document.getElementById('next').addEventListener('click',()=>goTo(cur+1));
+  segEls.forEach((s,i)=>s.addEventListener('click',()=>goTo(i)));
+  cards.forEach((c,i)=>{ c.addEventListener('click',e=>{ if(i!==cur){ e.preventDefault(); goTo(i);} });
+    c.addEventListener('keydown',e=>{ if(e.key==='Enter'&&i!==cur) goTo(i); }); });
+  stage.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){goTo(cur+1);e.preventDefault();} if(e.key==='ArrowLeft'){goTo(cur-1);e.preventDefault();} });
+
+  /* ---------- Idle advance ----------
+     If the visitor rests on the stage for 6 seconds, the page moves on to the next practice area by itself
+     (it really scrolls, so scrolling back up still reverses it). Any scroll, key, pointer or touch resets the timer. */
+  const IDLE=6000, ring=document.getElementById('ring'), auto=document.getElementById('auto');
+  let hover=false;
+  ['pointermove','pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,idleReset,{passive:true}));
+  stage.addEventListener('mouseenter',()=>hover=true); stage.addEventListener('mouseleave',()=>hover=false);
+  (function tick(now){
+    const active=desk() && pinned() && cur<N-1 && !document.hidden;
+    auto.style.opacity=active?1:0.35;
+    if(active){ const t=clamp((now-lastAct)/IDLE,0,1); ring.style.strokeDashoffset=(50.27*(1-t)).toFixed(2);
+      if(t>=1){ goTo(cur+1); lastAct=now+1300; } }
+    else ring.style.strokeDashoffset=50.27;
+    requestAnimationFrame(tick);
+  })(performance.now());
+
+  /* ---------- Newsletter (prototype: validates, never sends) ---------- */
+  const form=document.getElementById('nexus'), msg=document.getElementById('nmsg');
+  form.addEventListener('submit',e=>{ e.preventDefault(); const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('email').value.trim()), ag=document.getElementById('agree').checked;
+    msg.textContent=!ok?'Please enter a valid email address.':!ag?'Please tick the consent box to continue.':'Thank you — you’re on the list for Nexus. (Prototype: nothing was sent.)'; });
+})();
+</script>
+</body>
+</html>

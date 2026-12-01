@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHQ Legal — Our People (Live Prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+.hero{position:relative;height:calc(900 * var(--u));min-height:620px;background:#1b1c1e;color:#fff;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero .g1{position:absolute;inset:0;background:linear-gradient(90deg,rgba(27,28,30,.88),rgba(27,28,30,.55) 50%,rgba(27,28,30,.1))}
+.hero .g2{position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(180deg,rgba(27,28,30,0),rgba(27,28,30,.8))}
+.crumb{position:absolute;left:var(--pad);top:calc(168 * var(--u) + 40px);display:flex;gap:12px;font:400 14px/1.2 Poppins}.crumb b{font-weight:500}
+.hero-copy{position:absolute;left:var(--pad);top:calc(293 * var(--u) + 40px);width:min(860px,calc(100% - 2*var(--pad)));display:flex;flex-direction:column;gap:32px}
+.hero-copy .eyebrow{color:var(--light-blue)}
+.hero h1{font:400 clamp(44px,calc(84 * var(--u)),84px)/1.12 Lora;letter-spacing:-2.5px}.hero h1 em{font-style:italic;color:var(--light-blue)}
+.hero p{max-width:640px;font:300 clamp(17px,calc(22 * var(--u)),22px)/1.6 Poppins;color:#f1f4fb}
+
+.grp{padding:calc(140 * var(--u)) var(--pad) 0}
+.grp:last-of-type{padding-bottom:calc(140 * var(--u))}
+.grp.alt{background:var(--paper);padding-bottom:calc(140 * var(--u))}
+.grp-in{max-width:1438px;margin:0 auto;display:flex;flex-direction:column;gap:64px}
+.grp h2{font:400 clamp(40px,calc(54 * var(--u)),54px)/1.2 Lora;letter-spacing:-1.5px;color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cards.feat{grid-template-columns:repeat(2,minmax(0,493px))}
+.pc{display:flex;flex-direction:column;gap:20px}
+.pc .im{position:relative;aspect-ratio:463/606;border-radius:16px;overflow:hidden;background:#e7e9f0}
+.feat .pc .im{aspect-ratio:493/640}
+.pc .im img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;transition:transform 1s var(--ease-out),filter .6s var(--ease-out)}
+.pc .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(38,44,96,0) 60%,rgba(38,44,96,.45));opacity:0;transition:opacity .5s var(--ease-out)}
+.pc .im{display:block}
+.pc:hover .im img{transform:scale(1.04)}.pc:hover .im::after{opacity:1}
+.pc .row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.pc .nm b{display:block;font:400 clamp(24px,calc(30 * var(--u)),30px)/1.25 Lora;letter-spacing:-.5px;color:var(--ink);transition:color .25s}
+.pc:hover .nm b{color:var(--navy)}
+.pc .nm span{display:block;margin-top:6px;font:400 16px/1.4 Poppins;color:var(--muted)}
+.pc .acts{display:flex;gap:10px;flex:none}
+.pc .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--navy);transition:background-color .25s,color .25s,transform .25s var(--ease-out)}
+.pc .ic .rg{stroke:var(--navy);stroke-opacity:.3;transition:stroke-opacity .25s}
+.pc .ic.ar .rg{stroke-opacity:1}
+.pc .ic:hover{background:var(--navy);color:#fff;transform:translateY(-2px)}
+.pc .ic:hover .rg{stroke-opacity:1}
+.pc:hover .ic.ar{background:var(--navy);color:#fff}
+
+.band{position:relative;height:calc(770 * var(--u));min-height:440px;overflow:hidden;color:#fff}
+.band img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;will-change:transform}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,29,73,.15),rgba(24,29,73,.82))}
+.band p{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(85 * var(--u) + 20px);z-index:1;max-width:1390px;font:400 clamp(30px,calc(54 * var(--u)),54px)/1.35 Lora;letter-spacing:-1.5px}
+.band p em{font-style:italic;color:var(--light-blue)}
+
+.car{padding:calc(120 * var(--u)) var(--pad) calc(80 * var(--u))}
+.car-in{max-width:1438px;margin:0 auto;display:flex;flex-direction:column;gap:64px}
+.car-intro{display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px}
+.car-intro h2{font:400 clamp(44px,calc(84 * var(--u)),84px)/1.18 Lora;letter-spacing:-2.5px;color:var(--ink)}.car-intro h2 em{font-style:italic;color:var(--navy)}
+.car-intro p{font:300 clamp(17px,calc(22 * var(--u)),22px)/1.6 Poppins;color:rgba(27,28,30,.85)}
+.roles{background:var(--paper);border-radius:20px;padding:56px;display:flex;flex-direction:column;gap:32px}
+.roles-h{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.roles-h h3{font:400 44px/1.2 Lora;letter-spacing:-1px}
+.tag{border:1px dashed rgba(38,44,96,.6);border-radius:100px;padding:6px 12px;font:500 11px/1.2 Poppins;letter-spacing:2px;color:var(--navy);white-space:nowrap}
+.roles hr{border:0;height:1px;background:#d9dfe9}
+.roles .empty b{display:block;font:400 24px/1.5 Poppins}.roles .empty span{display:block;margin-top:10px;font:300 18px/1.6 Poppins;color:rgba(27,28,30,.75)}
+.apply{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.apply p{font:300 20px/1.5 Poppins}
+.apply a.mail{display:inline-flex;align-items:center;gap:10px;font:400 clamp(32px,calc(44 * var(--u)),44px)/1.2 Lora;letter-spacing:-1px;color:var(--navy);border-bottom:1.5px solid rgba(38,44,96,.35);padding-bottom:4px;transition:border-color .3s}
+.apply a.mail:hover{border-color:var(--navy)}
+@media (max-width:1100px){.cards{grid-template-columns:1fr 1fr}.cards.feat{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.cards,.cards.feat{grid-template-columns:1fr}.roles{padding:28px}.roles-h{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="hdr" id="hdr"></header>
+<main>
+<section class="hero" aria-label="Our people">
+  <img src="img/people/people-hero.jpg" alt="SHQ Legal team members around the boardroom table">
+  <div class="g1"></div><div class="g2"></div>
+  <div class="crumb"><a href="index.html">Home</a><span>/</span><b>Our People</b></div>
+  <div class="hero-copy">
+    <span class="eyebrow">OUR PEOPLE</span>
+    <h1>The Minds Behind <em>the Results.</em></h1>
+    <p>A team of solutionists whose experience, judgement and creativity are the reason clients stay.</p>
+  </div>
+</section>
+<div id="groups"></div>
+<section class="band" id="band" aria-label="SHQ Legal team">
+  <img src="img/people/people-band.jpg" alt="" id="bandImg">
+  <p data-rv>We are a team of <em>solutionists</em>: curious, exacting, and genuinely invested in one another’s growth.</p>
+</section>
+<section class="car" id="careers">
+  <div class="car-in">
+    <div class="eyebrow-block" data-rv><div class="rule"></div><span class="eyebrow">CAREERS</span></div>
+    <div class="car-intro" data-rv><h2>Do Work That Builds a <em>Career.</em></h2><p>At SHQ Legal, ambitious lawyers take real responsibility on real transactions from day one, with the support to grow into leaders.</p></div>
+    <div class="roles" data-rv>
+      <div class="roles-h"><h3>Open Roles</h3><span class="tag">PENDING APPROVED CONTENT</span></div><hr>
+      <div class="empty"><b>There are no open roles at the moment.</b><span>New openings will be listed here as they become available.</span></div>
+    </div>
+    <div class="apply" data-rv><p>Ready to take the next step? Send your CV and cover letter to:</p><a class="mail" href="mailto:hr@shqlegal.com">hr@shqlegal.com <span class="a"></span></a><span class="tag">EMAIL ADDRESS TO BE VERIFIED</span></div>
+  </div>
+</section>
+<section class="ip" id="insights"></section>
+</main>
+<footer class="ft" id="ft"></footer>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="shared.js"></script>
+<script src="people-data.js"></script>
+<script src="insights.js"></script>
+<script>
+(function(){
+  const S=SHQ, P=SHQ_PEOPLE;
+  S.header('people'); S.footer();
+  document.querySelector('.apply .a').outerHTML=S.ARROW_NE;
+  const G=[['Partners','feat',''],['Senior Associates','','alt'],['Associates','',''],['Trainee Associate','','alt']];
+  document.getElementById('groups').innerHTML=G.map(([g,cls,bg])=>'<section class="grp '+bg+'" aria-label="'+g+'"><div class="grp-in"><div class="eyebrow-block" data-rv><div class="rule"></div></div><h2 data-rv>'+g+'</h2><div class="cards '+cls+'" data-rg>'+
+    P.filter(p=>p.group===g).map(p=>{ const u='profile.html?p='+p.slug;
+      return '<article class="pc" data-rv><a class="im" href="'+u+'" tabindex="-1" aria-hidden="true"><img src="'+p.img+'" alt="" loading="lazy"></a>'+
+      '<div class="row"><a class="nm" href="'+u+'"><b>'+p.name+'</b><span>'+p.title+'</span></a><div class="acts">'+
+      (p.linkedin?'<a class="ic li" href="'+p.linkedin+'" target="_blank" rel="noopener" aria-label="'+p.name+' on LinkedIn"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="17.5" class="rg"/><path d="M13.5 15.5v7M13.5 12.6v.1M21.5 22.5v-4.4c0-1.6-.7-2.6-2.1-2.6-1.4 0-2.4 1.2-2.4 2.8v4.2-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>':'')+
+      '<a class="ic ar" href="'+u+'" aria-label="View '+p.name+'’s profile"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="17.5" class="rg"/><path d="M13.3 22.7l9.4-9.4M14.7 13.3h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></article>'; }).join('')+
+    '</div></div></section>').join('');
+  SHQ_INSIGHTS(document.getElementById('insights'));
+  S.smooth(); S.headroom('.hero'); S.reveals();
+  // team band: the photograph drifts slower than the page
+  const band=document.getElementById('band'), bi=document.getElementById('bandImg');
+  if(!S.reduce) S.onScroll(()=>{ const r=band.getBoundingClientRect(), p=S.clamp((innerHeight-r.top)/(innerHeight+r.height),0,1); bi.style.transform='translate3d(0,'+((p-.5)*-80).toFixed(1)+'px,0)'; });
+  S.nexusPopup();
+})();
+</script>
+</body>
+</html>
