@@ -21,21 +21,21 @@
 
 /* ===== 02 Practice stage: pinned; vertical scroll moves through the list ===== */
 .pa{position:relative;background:var(--navy);color:#fff}
-.pa-stage{position:sticky;top:0;height:100vh;min-height:720px;overflow:hidden;display:flex;flex-direction:column}
+.pa-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column}
 .pa-atm{position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(1300px 900px at -8% -14%,rgba(98,118,214,.45),transparent 62%),
              radial-gradient(1100px 720px at 108% 110%,rgba(78,98,200,.32),transparent 60%),
              repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 93px,rgba(255,255,255,.02) 93px 133px,transparent 133px 224px)}
-.pa-head{position:relative;padding:calc(96px + 1vh) var(--pad) 0}
+.pa-head{position:relative;flex:none;padding:calc(88px + 1vh) var(--pad) 0}
 .pa-head .rule{height:1px;background:rgba(255,255,255,.18)}
 .pa-head .eyebrow{display:block;margin-top:18px;color:var(--light-blue);font-size:13px}
-.pa-view{position:relative;flex:1;display:flex;align-items:center}
-.pa-track{display:flex;align-items:center;gap:24px;padding-left:var(--pad);will-change:transform}
-.card{position:relative;flex:none;height:min(568px,calc(100vh - 290px));border-radius:16px;overflow:hidden;cursor:pointer;
+.pa-view{position:relative;flex:1;min-height:0;display:flex;align-items:center;padding:12px 0}
+.pa-track{display:flex;align-items:center;gap:24px;height:100%;padding-left:var(--pad);will-change:transform}
+.card{position:relative;flex:none;height:min(568px,100%);border-radius:16px;overflow:hidden;cursor:pointer;
   width:360px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);
   transition:width .9s var(--ease-out),height .9s var(--ease-out),background-color .7s var(--ease-out),border-color .7s var(--ease-out),box-shadow .9s var(--ease-out),opacity .6s var(--ease-out)}
 .card.on{width:min(900px,calc(100vw - 2 * var(--pad) - 380px));background:#fff;border-color:#fff;box-shadow:0 30px 80px rgba(8,10,40,.35);cursor:default}
-.card:not(.on){height:min(320px,calc(100vh - 460px))}
+.card:not(.on){height:min(320px,72%)}
 .card:not(.on):hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4)}
 .card .in{position:absolute;inset:0;display:flex}
 /* compact face */
@@ -58,14 +58,14 @@
 .full .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(38,44,96,0) 55%,rgba(38,44,96,.35))}
 .go{position:absolute;width:56px;height:56px;border-radius:50%;background:#fff;border:1px solid rgba(38,44,96,.2);display:grid;place-items:center;color:var(--navy);transition:transform .25s var(--ease-out),background-color .25s}
 .full .go{right:18px;bottom:18px;z-index:1}
-.face .go{position:static;width:48px;height:48px}
+.face .go{position:static;flex:none;width:48px;height:48px;min-height:48px;aspect-ratio:1}
 .go:hover{transform:translate(2px,-2px)}
 /* text inside the expanded card staggers in */
 .full .tx>*{opacity:0;transform:translate3d(0,14px,0);transition:opacity .55s var(--ease-out),transform .7s var(--ease-out)}
 .card.on .full .tx>*{opacity:1;transform:none}
 .card.on .full .tx>:nth-child(1){transition-delay:.32s}.card.on .full .tx>:nth-child(2){transition-delay:.42s}.card.on .full .tx>:nth-child(3){transition-delay:.52s}
 
-.pa-foot{position:relative;display:flex;align-items:center;gap:48px;padding:0 var(--pad) max(36px,4vh)}
+.pa-foot{position:relative;flex:none;display:flex;align-items:center;gap:48px;padding:0 var(--pad) max(28px,3.5vh)}
 .segs{flex:1;display:flex;gap:8px}
 .seg{position:relative;flex:1;height:4px;border:0;padding:0;border-radius:4px;background:rgba(255,255,255,.18);cursor:pointer;overflow:hidden}
 .seg::before{content:"";position:absolute;left:-8px;right:-8px;top:-12px;bottom:-12px}
@@ -127,6 +127,17 @@
   .pa-foot{display:none}
   .dm-cards{grid-template-columns:1fr}
   .field{flex-direction:column;align-items:stretch;padding:8px}.field input{padding:12px}
+}
+/* shorter laptop screens: the open card tightens so its full content stays in view */
+@media (min-width:901px) and (max-height:820px){
+  .pa-head{padding-top:84px}
+  .card .full{padding:28px}
+  .full .tx{gap:12px;padding-right:24px}
+  .full h3{font-size:28px}
+  .full .sum{font-size:15px;line-height:1.5}
+  .full .sub{gap:8px}.full .sub ul{gap:5px;font-size:13px;line-height:1.35}
+  .card .face{padding:22px;gap:16px}.card .face h3{font-size:24px}.card .face p{font-size:14px;-webkit-line-clamp:3}
+  .arrows button{width:46px;height:46px}
 }
 @media (prefers-reduced-motion:reduce){.card,.card .face,.card .full,.full .tx>*{transition:none!important}}
 </style>
@@ -226,7 +237,8 @@
     // slide the track so the active card sits at the left margin; collapsed widths are fixed so the offset is exact
     const gap=24, small=360; track.style.transition='transform 1s var(--ease-out)';
     if(desk()) track.style.transform='translate3d('+(-i*(small+gap))+'px,0,0)';
-    document.getElementById('prev').disabled=i===0; document.getElementById('next').disabled=i===N-1;
+    document.getElementById('prev').disabled=i===0;
+    document.getElementById('next').setAttribute('aria-label', i===N-1 ? 'Back to the first practice area' : 'Next practice area');
   }
   function paintSegs(p){ fills.forEach((f,k)=>{ f.style.transform='scaleX('+clamp(p-k+1,0,1).toFixed(3)+')'; }); }
   // scroll position for a given step (used by arrows, segments, card clicks and the idle advance)
@@ -239,11 +251,11 @@
   if(desk()){ place(0,true); paintSegs(0); } else cards.forEach(c=>c.classList.add('on'));
 
   document.getElementById('prev').addEventListener('click',()=>goTo(cur-1));
-  document.getElementById('next').addEventListener('click',()=>goTo(cur+1));
+  document.getElementById('next').addEventListener('click',()=>goTo(cur===N-1?0:cur+1));   // after the last, go back to the first
   segEls.forEach((s,i)=>s.addEventListener('click',()=>goTo(i)));
   cards.forEach((c,i)=>{ c.addEventListener('click',e=>{ if(i!==cur){ e.preventDefault(); goTo(i);} });
     c.addEventListener('keydown',e=>{ if(e.key==='Enter'&&i!==cur) goTo(i); }); });
-  stage.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){goTo(cur+1);e.preventDefault();} if(e.key==='ArrowLeft'){goTo(cur-1);e.preventDefault();} });
+  stage.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){goTo(cur===N-1?0:cur+1);e.preventDefault();} if(e.key==='ArrowLeft'){goTo(cur-1);e.preventDefault();} });
 
   /* ---------- Idle advance ----------
      If the visitor rests on the stage for 6 seconds, the page moves on to the next practice area by itself
@@ -253,10 +265,10 @@
   ['pointermove','pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,idleReset,{passive:true}));
   stage.addEventListener('mouseenter',()=>hover=true); stage.addEventListener('mouseleave',()=>hover=false);
   (function tick(now){
-    const active=desk() && pinned() && cur<N-1 && !document.hidden;
+    const active=desk() && pinned() && !document.hidden;
     auto.style.opacity=active?1:0.35;
     if(active){ const t=clamp((now-lastAct)/IDLE,0,1); ring.style.strokeDashoffset=(50.27*(1-t)).toFixed(2);
-      if(t>=1){ goTo(cur+1); lastAct=now+1300; } }
+      if(t>=1){ goTo(cur===N-1?0:cur+1); lastAct=now+1300; } }
     else ring.style.strokeDashoffset=50.27;
     requestAnimationFrame(tick);
   })(performance.now());
