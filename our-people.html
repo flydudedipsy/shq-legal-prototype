@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="shared.css">
 <style>
 .hero{position:relative;height:calc(900 * var(--u));min-height:620px;background:#1b1c1e;color:#fff;overflow:hidden}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%}
 .hero .g1{position:absolute;inset:0;background:linear-gradient(90deg,rgba(27,28,30,.88),rgba(27,28,30,.55) 50%,rgba(27,28,30,.1))}
 .hero .g2{position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(180deg,rgba(27,28,30,0),rgba(27,28,30,.8))}
 .crumb{position:absolute;left:var(--pad);top:calc(168 * var(--u) + 40px);display:flex;gap:12px;font:400 14px/1.2 Poppins}.crumb b{font-weight:500}
@@ -23,7 +23,7 @@
 .grp:last-of-type{padding-bottom:calc(140 * var(--u))}
 .grp.alt{background:var(--paper);padding-bottom:calc(140 * var(--u))}
 .grp-in{max-width:1438px;margin:0 auto;display:flex;flex-direction:column;gap:64px}
-.grp h2{font:400 clamp(40px,calc(54 * var(--u)),54px)/1.2 Lora;letter-spacing:-1.5px;color:var(--ink)}
+.grp h2{font:400 clamp(40px,calc(56 * var(--u)),56px)/1.15 Lora;letter-spacing:-2px;color:var(--ink)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .cards.feat{grid-template-columns:repeat(2,max(280px,calc(493 * var(--u))))}
 .pc{display:flex;flex-direction:column;gap:20px}
@@ -56,12 +56,18 @@
 .car-intro{display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px}
 .car-intro h2{font:400 clamp(44px,calc(84 * var(--u)),84px)/1.18 Lora;letter-spacing:-2.5px;color:var(--ink)}.car-intro h2 em{font-style:italic;color:var(--navy)}
 .car-intro p{font:300 clamp(17px,calc(22 * var(--u)),22px)/1.6 Poppins;color:rgba(27,28,30,.85)}
-.roles{background:var(--paper);border-radius:20px;padding:56px;display:flex;flex-direction:column;gap:32px}
+.roles{background:var(--paper);border-radius:20px;padding:56px;display:flex;flex-direction:column;gap:8px}
 .roles-h{display:flex;justify-content:space-between;align-items:center;gap:20px}
 .roles-h h3{font:400 44px/1.2 Lora;letter-spacing:-1px}
 .tag{border:1px dashed rgba(38,44,96,.6);border-radius:100px;padding:6px 12px;font:500 11px/1.2 Poppins;letter-spacing:2px;color:var(--navy);white-space:nowrap}
 .roles hr{border:0;height:1px;background:#d9dfe9}
-.roles .empty b{display:block;font:400 24px/1.5 Poppins}.roles .empty span{display:block;margin-top:10px;font:300 18px/1.6 Poppins;color:rgba(27,28,30,.75)}
+.role{display:flex;justify-content:space-between;align-items:center;gap:32px;padding:28px 0;border-bottom:1px solid #d9dfe9}
+.role h4{font:400 32px/1.25 Lora;letter-spacing:-.5px;color:var(--ink)}
+.role .btn{flex:none;transition:background .22s,transform .3s var(--ease-out)}.role:hover .btn{transform:translateX(4px)}
+.role.ph h4,.role.ph .chips span{color:#8a90a3}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chips span{padding:6px 14px;border-radius:100px;background:#fff;border:1px solid #d9dfe9;font:400 14px/1.4 Poppins;color:#25315f}
+@media (max-width:760px){.role{flex-direction:column;align-items:flex-start}}
 .apply{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 .apply p{font:300 20px/1.5 Poppins}
 .apply a.mail{display:inline-flex;align-items:center;gap:10px;font:400 clamp(32px,calc(44 * var(--u)),44px)/1.2 Lora;letter-spacing:-1px;color:var(--navy);border-bottom:1.5px solid rgba(38,44,96,.35);padding-bottom:4px;transition:border-color .3s}
@@ -74,7 +80,7 @@
 <header class="hdr" id="hdr"></header>
 <main>
 <section class="hero" aria-label="Our people">
-  <img src="img/people/people-hero.jpg" alt="SHQ Legal team members around the boardroom table">
+  <img src="img/people/people-hero-r2.jpg" alt="The SHQ Legal team in the boardroom">
   <div class="g1"></div><div class="g2"></div>
   <div class="crumb"><a href="index.html">Home</a><span>/</span><b>Our People</b></div>
   <div class="hero-copy">
@@ -85,7 +91,7 @@
 </section>
 <div id="groups"></div>
 <section class="band" id="band" aria-label="SHQ Legal team">
-  <img src="img/people/people-band.jpg" alt="" id="bandImg">
+  <img src="img/people/people-band-r2.jpg" alt="" id="bandImg">
   <p data-rv>We are a team of <em>solutionists</em>: curious, exacting, and genuinely invested in one another’s growth.</p>
 </section>
 <section class="car" id="careers">
@@ -94,7 +100,7 @@
     <div class="car-intro" data-rv><h2>Do Work That Builds a <em>Career.</em></h2><p>At SHQ Legal, ambitious lawyers take real responsibility on real transactions from day one, with the support to grow into leaders.</p></div>
     <div class="roles" data-rv>
       <div class="roles-h"><h3>Open Roles</h3><span class="tag">PENDING APPROVED CONTENT</span></div><hr>
-      <div class="empty"><b>There are no open roles at the moment.</b><span>New openings will be listed here as they become available.</span></div>
+      <div id="roleList"></div>
     </div>
     <div class="apply" data-rv><p>Ready to take the next step? Send your CV and cover letter to:</p><a class="mail" href="mailto:hr@shqlegal.com">hr@shqlegal.com <span class="a"></span></a><span class="tag">EMAIL ADDRESS TO BE VERIFIED</span></div>
   </div>
@@ -111,6 +117,8 @@
   const S=SHQ, P=SHQ_PEOPLE;
   S.header('people'); S.footer();
   document.querySelector('.apply .a').outerHTML=S.ARROW_NE;
+  const R=[['Senior Associate','Capital Markets Advisory (Equity &amp; Debt)','Lagos, NG','Full-time'],['Associate','Fintech &amp; Digital Assets','Remote','Full-time'],['Associate','Mergers, Acquisitions &amp; Restructuring','Lagos, NG','Full-time'],['[Role title]','[Practice area]','[Location]','[Employment type]',1]];
+  document.getElementById('roleList').innerHTML=R.map(r=>'<a href="careers.html#roles" class="role'+(r[4]?' ph':'')+'"><div><h4>'+r[0]+'</h4><div class="chips"><span>'+r[1]+'</span><span>'+r[2]+'</span><span>'+r[3]+'</span></div></div><span class="btn">View role '+S.ARROW_NE+'</span></a>').join('');
   const G=[['Partners','feat',''],['Senior Associates','','alt'],['Associates','',''],['Trainee Associate','','alt']];
   document.getElementById('groups').innerHTML=G.map(([g,cls,bg])=>'<section class="grp '+bg+'" aria-label="'+g+'"><div class="grp-in"><div class="eyebrow-block" data-rv><div class="rule"></div></div><h2 data-rv>'+g+'</h2><div class="cards '+cls+'" data-rg>'+
     P.filter(p=>p.group===g).map(p=>{ const u='profile.html?p='+p.slug;

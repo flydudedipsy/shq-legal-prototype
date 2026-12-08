@@ -87,7 +87,7 @@
 .pcard p{margin-top:16px;font:300 clamp(16px,calc(18 * var(--u)),18px)/1.6 Poppins;color:rgba(255,255,255,.6)}
 .practice .cta{display:flex}
 .practice .btn.light{font-weight:600;letter-spacing:-.5px}
-.railrow{display:flex;align-items:center;gap:23px;max-width:1439px;font:500 14px/1.2 Poppins;letter-spacing:4px;color:rgba(255,255,255,.6)}
+.railrow{display:flex;align-items:center;gap:23px;max-width:1439px;font:500 16px/1.2 Poppins;letter-spacing:4px;color:rgba(255,255,255,.6)}
 .rail{position:relative;flex:1;height:24px;cursor:pointer;touch-action:none}
 .rail::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:rgba(255,255,255,.2);border-radius:2px}
 .rail .prog{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#f7faff;border-radius:2px;transform:scaleX(0);transform-origin:left;box-shadow:0 0 9px 1px rgba(255,255,255,.95)}
@@ -155,7 +155,7 @@
 .insights .eyebrow-block{max-width:1439px}
 .insights .eyebrow{color:var(--ink)}
 .ins-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;max-width:1439px}
-.ins-head h2{font:400 clamp(34px,calc(54 * var(--u)),54px)/1.4 Lora;letter-spacing:-2px;color:var(--ink)}
+.ins-head h2{max-width:1200px;font:400 clamp(30px,calc(54 * var(--u)),54px)/1.3 Lora;letter-spacing:-2px;color:var(--ink)}
 .ins-head p{width:min(760px,100%);font:300 clamp(17px,calc(20 * var(--u)),20px)/1.6 Poppins;color:rgba(27,28,30,.6)}
 .pubs{cursor:grab;touch-action:pan-y}
 .pubs.dragging{cursor:grabbing}
@@ -271,7 +271,7 @@
       <p>SHQ Legal is a full-service corporate commercial law firm based in Lagos, Nigeria, registered and regulated by the Securities and Exchange Commission, Nigeria. We are client-centric solutionists who specialise in deploying innovative legal intelligence to deliver excellent results.</p>
       <p>Our lawyers bring decades of combined experience to the transactions, regulatory questions and commercial decisions that shape our clients’ businesses. We work with banks and asset managers, listed companies and founders, investors and institutions, designing customised solutions rather than recycling precedents, and staying with each matter until the result is delivered.</p>
     </div>
-    <a class="tlink" href="about.html" data-rv>About SHQ Legal <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.8 14.2 14.2 5.8M7 5.8h7.2V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="tlink" href="about.html" data-rv>Learn More <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.8 14.2 14.2 5.8M7 5.8h7.2V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <div class="aud">
       <div class="rule" data-rv></div>
       <div class="aud-row" data-rg id="aud"></div>
@@ -343,8 +343,7 @@
   <div class="ins-in">
     <div class="eyebrow-block" data-rv><div class="rule"></div><span class="eyebrow">LEGAL INSIGHTS</span></div>
     <div class="ins-head" data-rv>
-      <h2>Our most recent publications</h2>
-      <p>Gain sharp perspectives with our expert insight on critical legal issues shaping industries worldwide.</p>
+      <h2>Gain sharp perspectives with our expert insight on critical legal issues shaping industries worldwide.</h2>
     </div>
     <div class="pubs" id="pubs"><div class="ptrack" id="ptrack" data-rg="all"></div></div>
     <a href="#" class="btn" data-rv>See all resources <span id="arr2"></span></a>
@@ -392,7 +391,9 @@
     ['bag','Corporate &amp; Commercial Advisory','We advise businesses on corporate governance, commercial contracts, partnerships and strategic transactions.'],
     ['land','Real Estate &amp; Infrastructure','We advise developers and investors on property transactions, infrastructure projects and financing.'],
     ['team','Employment','We advise employers on workplace policies, employment contracts, disputes and workforce restructuring.']];
-  document.getElementById('track').innerHTML=P.map(p=>'<a href="#" class="pcard ic-wrap" data-rv draggable="false">'+I.svg(p[0],'#D5E7FF')+'<div class="dv"></div><div><h3>'+p[1]+'</h3><p>'+p[2]+'</p></div></a>').join('');
+  const SLG={'Capital Markets':'capital-markets','Mergers, Acq':'mergers-acquisitions','Financial Services':'financial-services','Fintech':'fintech-digital-assets','Corporate':'corporate-commercial','Real Estate':'real-estate-infrastructure','Employment':'employment','Regulatory':'regulatory-government-relations'};
+  const slugOf=t=>{ for(const k in SLG) if(t.indexOf(k)===0) return SLG[k]; return ''; };
+  document.getElementById('track').innerHTML=P.map(p=>'<a href="practice.html?p='+slugOf(p[1])+'" class="pcard ic-wrap" data-rv draggable="false">'+I.svg(p[0],'#D5E7FF')+'<div class="dv"></div><div><h3>'+p[1]+'</h3><p>'+p[2]+'</p></div></a>').join('');
   const set='<div class="mset"><img src="img/cred-sec.png" alt="Securities and Exchange Commission, Nigeria"><img src="img/cred-fmdq.png" alt="FMDQ"><img src="img/cred-ndpc.png" alt="Nigeria Data Protection Commission"><img src="img/cred-esq.png" alt="ESQ Legal 40 under 40"></div>';
   document.getElementById('credTrack').innerHTML=set+set.replace(/alt="[^"]*"/g,'alt=""');
   const IND=[['Energy &amp; Power','From project funding to regulatory approvals, energy demands a clear path forward. We help you manage risk, secure agreements and keep projects moving.','ind-energy'],

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHQ Legal — Practice Area (Live Prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* ===== 01 Hero: the photo settles and drifts; the title lifts in line by line ===== */
+.hero{position:relative;height:calc(900 * var(--u));min-height:620px;background:#1b1c1e;color:#fff;overflow:hidden}
+.hero>img{position:absolute;inset:-6% 0 0;width:100%;height:112%;object-fit:cover;transform-origin:50% 40%;will-change:transform}
+html.motion .hero>img{animation:settle 2.4s var(--ease-out) both}
+@keyframes settle{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero .g1{position:absolute;inset:0;background:linear-gradient(90deg,rgba(27,28,30,.92),rgba(27,28,30,.66) 50%,rgba(27,28,30,.15))}
+.hero .g2{position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(180deg,rgba(27,28,30,0),rgba(27,28,30,.85))}
+.crumb{position:absolute;left:var(--pad);top:calc(168 * var(--u) + 40px);display:flex;gap:12px;font:400 14px/1.2 Poppins;z-index:1}.crumb b{font-weight:500}.crumb a:hover{text-decoration:underline}
+.hero-copy{position:absolute;left:var(--pad);top:calc(293 * var(--u) + 40px);width:min(883px,calc(100% - 2*var(--pad)));display:flex;flex-direction:column;gap:40px}
+.hero h1{font:400 clamp(42px,calc(84 * var(--u)),84px)/1.12 Lora;letter-spacing:-2.5px}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:block}
+html.motion .hero h1 .ln>span{transform:translate3d(0,105%,0);animation:lineUp 1.1s var(--ease-out) forwards}
+@keyframes lineUp{to{transform:none}}
+.hero p{max-width:640px;font:300 clamp(17px,calc(22 * var(--u)),22px)/1.6 Poppins;color:#f1f4fb}
+html.motion .hero p{opacity:0;animation:fadeUp 1s var(--ease-out) .55s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:none}}
+
+/* ===== 02 Practice Overview ===== */
+.ov{padding:calc(90 * var(--u)) var(--pad) calc(100 * var(--u))}
+.ov-in{max-width:1438px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+.ov-top{display:grid;grid-template-columns:400px 1fr;gap:120px;align-items:start}
+.ov h2{font:400 clamp(40px,calc(64 * var(--u)),64px)/1.2 Lora;letter-spacing:-2px;color:var(--ink)}.ov h2 em{font-style:italic}
+.ov .lede p{font:400 clamp(19px,calc(24 * var(--u)),24px)/1.7 Poppins;color:var(--ink)}
+.ov-img{position:relative;height:calc(300 * var(--u) + 40px);min-height:200px;border-radius:16px;overflow:hidden;background:#dfe4ee}
+.ov-img img{position:absolute;left:0;top:-30%;width:100%;height:160%;object-fit:cover;will-change:transform}
+html.motion .ov-img{clip-path:inset(0 50% 0 50% round 16px);transition:clip-path 1.4s var(--ease-out)}
+html.motion .ov-img.in{clip-path:inset(0 0 0 0 round 16px)}
+.ov-cols{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:start}
+.ov-cols>p{font:400 clamp(18px,calc(24 * var(--u)),24px)/1.7 Poppins;color:var(--ink)}
+.expect{background:var(--ice);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:18px}
+.expect span{font:500 14px/1.2 Poppins;letter-spacing:4px;color:var(--navy)}
+.expect p{font:400 clamp(18px,calc(23 * var(--u)),23px)/1.7 Poppins;color:var(--ink)}
+
+/* ===== 03 Sub-practices: pinned; scrolling moves through each, tabs jump to it ===== */
+.sp{position:relative;background:var(--paper);padding:0 var(--pad)}
+.sp.scrolly{height:calc(100vh + var(--n,5) * 55vh)}
+.sp-pin{max-width:1438px;margin:0 auto;padding:calc(110 * var(--u)) 0}
+.sp.scrolly .sp-pin{position:sticky;top:0;min-height:100vh;display:flex;align-items:center;padding:110px 0 60px}
+.sp-in{width:100%;display:grid;grid-template-columns:380px 1fr;gap:56px;align-items:start}
+.sp h2{font:400 clamp(40px,calc(54 * var(--u)),54px)/1.2 Lora;letter-spacing:-1.5px;color:var(--ink);margin-bottom:28px}.sp h2 em{font-style:italic}
+.tabs{position:relative;display:flex;flex-direction:column;gap:8px}
+.tabs .hl{position:absolute;left:0;right:0;top:0;border-radius:10px;background:var(--navy);transition:transform .55s var(--ease-out),height .55s var(--ease-out);z-index:0}
+.tab{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;width:100%;padding:16px 20px;border:0;border-radius:10px;background:#fff;font:400 17px/1.4 Poppins;color:var(--ink);cursor:pointer;transition:color .35s var(--ease-out),background-color .35s var(--ease-out)}
+.tab i{font-style:normal;font-size:18px;opacity:.4;transition:transform .35s var(--ease-out),opacity .35s}
+.tab:hover i{transform:translateX(3px);opacity:.8}
+.tab.on{background:transparent;color:#fff;font-weight:500}.tab.on i{opacity:1;transform:translateX(4px)}
+.panel{position:relative;background:#fff;border-radius:16px;padding:48px 48px 56px;min-height:420px;overflow:hidden}
+.panel .pbar{position:absolute;left:0;top:0;height:3px;background:var(--navy);width:0}
+.pg{position:absolute;inset:48px 48px 56px;display:flex;flex-direction:column;gap:24px;pointer-events:none;opacity:0;transform:translate3d(0,24px,0);transition:opacity .5s var(--ease-out),transform .6s var(--ease-out)}
+.pg.on{position:relative;inset:auto;opacity:1;transform:none;pointer-events:auto}
+.pg.out{opacity:0;transform:translate3d(0,-18px,0)}
+.pg h3{font:400 clamp(30px,calc(40 * var(--u)),40px)/1.2 Lora;letter-spacing:-.5px;color:var(--ink)}
+.pg p{font:400 clamp(17px,calc(20 * var(--u)),20px)/1.7 Poppins;color:rgba(27,28,30,.88)}
+
+/* ===== 04 Enquiry (same as About Us) ===== */
+.ct{background:var(--paper);padding:calc(60 * var(--u)) var(--pad) calc(120 * var(--u))}
+.ct-in{max-width:1438px;margin:0 auto;display:flex;flex-direction:column;gap:48px}
+.ct-h{text-align:center;font:400 clamp(44px,calc(72 * var(--u)),72px)/1.2 Lora;color:var(--ink-2);letter-spacing:-1.5px}.ct-h em{font-style:italic;color:var(--navy)}
+.ct-info{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.ci{background:#fff;border:1px solid #d9dfe9;border-radius:14px;padding:32px 36px;display:flex;flex-direction:column;gap:14px}
+.ci span{font:500 13px/1.2 Poppins;letter-spacing:3px;color:var(--navy)}
+.ci p{font:400 clamp(17px,calc(20 * var(--u)),20px)/1.55 Poppins;color:var(--ink-2)}
+.form{background:#fff;border-radius:16px;padding:56px}
+.form form{display:flex;flex-direction:column;gap:27px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:34px 32px}
+.fld{display:flex;flex-direction:column;gap:13px}
+.fld label{font:500 16px/1.42 Poppins;color:#25315f}
+.fld input,.fld select,.fld textarea{width:100%;height:66px;background:#f6f7fa;border:1px solid #d9dfe9;border-radius:8px;padding:0 19px;font:400 19px Poppins;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s;appearance:none}
+.fld textarea{height:181px;padding:17px 19px;resize:vertical}
+.fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%231B1C1E' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 19px center}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(38,44,96,.12)}
+.fld.err input,.fld.err textarea{border-color:#c0392b}
+.fld .msg{display:none;font:400 13px Poppins;color:#c0392b}.fld.err .msg{display:block}
+.full{grid-column:1/-1}
+.captcha{align-self:center;display:flex;gap:16px;align-items:center;height:80px;padding:18px 40px;background:#f6f7fa;border:1px solid #d9dfe9;border-radius:7px;font:400 17px Poppins;color:#515a6a}
+.captcha span{width:25px;height:25px;background:#fff;border:1px solid #c5cad5}
+.btn-navy{align-self:center;display:flex;justify-content:center;align-items:center;gap:12px;width:min(420px,100%);background:var(--navy);color:#fff;border:0;border-radius:9px;padding:22px 28px;font:500 18px Poppins;cursor:pointer;transition:background .22s var(--ease-out)}
+.btn-navy:hover{background:var(--navy-hover)}
+.req{align-self:flex-end;margin-top:-8px;font:400 14px/22px Poppins;color:#6d7485}
+.note{display:none;padding:14px 16px;border-radius:8px;background:rgba(212,231,255,.5);color:var(--navy);font:400 14px/1.5 Poppins}.note.show{display:block}
+
+/* ===== 05 Team band ===== */
+.team{background:var(--navy);color:#fff;padding:calc(75 * var(--u)) var(--pad)}
+.team-in{max-width:1438px;margin:0 auto;display:grid;grid-template-columns:1fr 624px;gap:96px;align-items:center}
+.team h2{font:400 clamp(40px,calc(72 * var(--u)),72px)/1.25 Lora;letter-spacing:-2px}
+.team h2 .w{display:inline-block;opacity:.18;transform:translate3d(0,.35em,0);transition:opacity .7s var(--ease-out),transform .8s var(--ease-out)}
+.team h2.in .w{opacity:1;transform:none}
+.team .cta{display:flex;flex-direction:column;align-items:flex-start;gap:24px;margin-top:40px}
+.btn-wh{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--navy);border-radius:8px;padding:18px 24px;font:600 16px/1.4 Poppins;transition:background .22s var(--ease-out)}
+.btn-wh:hover{background:#eef3fc}.btn-wh svg{transition:transform .22s var(--ease-out)}.btn-wh:hover svg{transform:translate(2px,-2px)}
+.tagx{border:1px dashed rgba(213,231,255,.6);border-radius:100px;padding:6px 12px;font:500 10px/1.2 Poppins;letter-spacing:2px;color:var(--light-blue)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.mem{display:flex;flex-direction:column;gap:16px}
+.mem .im{aspect-ratio:300/380;border-radius:14px;overflow:hidden;background:#33397a}
+.mem img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;transition:transform .9s var(--ease-out)}
+.mem:hover img{transform:scale(1.05)}
+.mem b{display:block;font:400 24px/1.25 Lora}.mem span{display:block;margin-top:4px;font:300 16px/1.4 Poppins;color:rgba(255,255,255,.7)}
+
+/* ===== 06 Related ===== */
+.rel{padding:calc(120 * var(--u)) var(--pad) 60px}
+.rel-in{max-width:1438px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+.rel-h{display:flex;align-items:center;gap:32px}.rel-h span{font:italic 400 40px/1.2 Lora;color:var(--navy)}.rel-h i{flex:1;height:1px;background:var(--rule)}
+.rel-list{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.ra{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding-top:24px;border-top:1px solid transparent;transition:border-color .3s}
+.ra h3{font:400 32px/1.25 Lora;color:var(--ink);letter-spacing:-.5px;transition:color .25s}
+.ra p{margin-top:16px;font:300 17px/1.6 Poppins;color:var(--muted)}
+.ra .circ{width:52px;height:52px;border-radius:50%;border:1px solid rgba(38,44,96,.35);display:grid;place-items:center;color:var(--navy);transition:background .3s var(--ease-out),color .3s,transform .3s var(--ease-out)}
+.ra:hover{border-color:var(--navy)}.ra:hover h3{color:var(--navy)}.ra:hover .circ{background:var(--navy);color:#fff;transform:rotate(45deg)}
+.rel .cta-row{display:flex;justify-content:center}
+
+/* ===== Newsletter ===== */
+.news{padding:30px var(--pad) calc(120 * var(--u))}
+.npanel{position:relative;max-width:1439px;margin:0 auto;background:var(--navy);border-radius:24px;overflow:hidden;padding:48px calc(120 * var(--u));display:flex;flex-direction:column;gap:40px;align-items:center;color:#fff}
+.npanel .stripes{position:absolute;inset:0;opacity:.05;background:repeating-linear-gradient(90deg,#d9d9d9 0 1px,transparent 1px 98px,rgba(217,217,217,.2) 98px 138px,transparent 138px 196px)}
+.npanel .h{position:relative;text-align:center;display:flex;flex-direction:column;gap:24px}
+.npanel h2{font:500 clamp(30px,calc(56 * var(--u)),56px)/1.2 Lora;letter-spacing:-2px}.npanel h2 em{font-style:italic}
+.npanel p{font:300 17px/1.6 Poppins;color:rgba(255,255,255,.8)}
+.nform{position:relative;width:min(933px,100%);display:flex;flex-direction:column;align-items:center;gap:32px}
+.field{width:100%;background:#fff;border-radius:16px;padding:8px 8px 8px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.field input{flex:1;min-width:0;border:0;outline:none;font:400 20px/24px Poppins;color:var(--ink);background:none}
+.field .btn{padding:16px 24px;font-weight:500;line-height:41px}
+.consent{display:flex;gap:13px;align-items:center;font:300 14px/19px Poppins;color:#d4e8ff;cursor:pointer}
+.consent input{appearance:none;width:20px;height:20px;border:1px solid var(--ice);border-radius:3px;cursor:pointer;flex:none;display:grid;place-items:center}
+.consent input:checked{background:var(--ice)}
+.consent input:checked::after{content:"";width:10px;height:6px;border-left:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(-45deg) translate(1px,-1px)}
+.nmsg{min-height:20px;font:400 14px Poppins;color:var(--ice)}
+
+/* ===== Responsive ===== */
+@media (max-width:1100px){
+  .ov-top{grid-template-columns:1fr;gap:28px}.ov-cols{grid-template-columns:1fr;gap:32px}
+  .sp-in{grid-template-columns:1fr;gap:32px}
+  .team-in{grid-template-columns:1fr;gap:48px}.rel-list{grid-template-columns:1fr;gap:16px}
+  .ct-info{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .hero{min-height:640px}.crumb{top:96px;flex-wrap:wrap}.hero-copy{top:150px;gap:22px}
+  .ov,.sp-pin,.team,.rel,.ct{padding-top:64px;padding-bottom:64px}
+  .panel{padding:28px;min-height:0}.pg{inset:28px}
+  .grid2{grid-template-columns:1fr;gap:24px}.form{padding:28px 20px}
+  .field{flex-direction:column;align-items:stretch;padding:8px}
+  .duo{gap:12px}.mem b{font-size:20px}
+  .rel-h span{font-size:30px}
+}
+@media (prefers-reduced-motion:reduce){.pg,.tabs .hl{transition:none}}
+</style>
+</head>
+<body>
+<header class="hdr" id="hdr"></header>
+<main>
+<section class="hero" aria-label="Practice area">
+  <img id="heroImg" src="" alt="">
+  <div class="g1"></div><div class="g2"></div>
+  <div class="crumb"><a href="practice-areas.html">Practice Areas</a><span>/</span><b id="crumb"></b></div>
+  <div class="hero-copy"><h1 id="h1"></h1><p id="heroSub"></p></div>
+</section>
+
+<section class="ov" aria-label="Practice overview">
+  <div class="ov-in">
+    <div class="ov-top">
+      <h2 data-rv>Practice <em>Overview</em></h2>
+      <div class="lede" id="lede"><p></p></div>
+    </div>
+    <div class="ov-img" id="ovImg"><img src="" alt="" id="ovImgEl"></div>
+    <div class="ov-cols">
+      <p id="p2" data-rv></p>
+      <div class="expect" data-rv style="--delay:120ms"><span id="expect"></span><p id="p3"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sp" id="sub" aria-label="Sub-practices">
+  <div class="sp-pin">
+    <div class="sp-in">
+      <div>
+        <h2>Sub-<em>Practices</em></h2>
+        <div class="tabs" id="tabs" role="tablist" aria-label="Sub-practices"><div class="hl" id="tabHl"></div></div>
+      </div>
+      <div class="panel" id="panel"><div class="pbar" id="pbar"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="ct" id="contact">
+ <div class="ct-in">
+  <div class="eyebrow-block" data-rv><div class="rule"></div><span class="eyebrow">CONTACT US.</span></div>
+  <h2 class="ct-h" data-rv>Make an <em>Enquiry.</em></h2>
+  <div class="ct-info" data-rg>
+    <div class="ci" data-rv><span>CALL US</span><p><a href="tel:+2349139362545">+234 913 936 2545</a>&nbsp;&nbsp;&nbsp;<a href="tel:+2349168632124">+234 916 863 2124</a></p></div>
+    <div class="ci" data-rv><span>EMAIL US</span><p><a href="mailto:info@shqlegal.com">info@shqlegal.com</a>&nbsp;&nbsp;&nbsp;Monday–Friday · 9am–5pm</p></div>
+  </div>
+  <div class="form" data-rv>
+    <form id="enq" novalidate>
+      <div class="grid2">
+        <div class="fld"><label for="f-name">Name *</label><input id="f-name" required placeholder="Your full name" autocomplete="name"><span class="msg">Required field</span></div>
+        <div class="fld"><label for="f-email">Email Address *</label><input id="f-email" type="email" required placeholder="you@example.com" autocomplete="email"><span class="msg">Required field</span></div>
+        <div class="fld"><label for="f-tel">Telephone/Contact Number *</label><input id="f-tel" type="tel" required placeholder="Contact number" autocomplete="tel"><span class="msg">Required field</span></div>
+        <div class="fld"><label for="f-area">Practice Area</label><select id="f-area"></select></div>
+        <div class="fld full"><label for="f-msg">Message *</label><textarea id="f-msg" required placeholder="Your message"></textarea><span class="msg">Required field</span></div>
+      </div>
+      <p class="req">* Required fields</p>
+      <div class="captcha" aria-label="reCAPTCHA placeholder"><span></span>reCAPTCHA</div>
+      <button class="btn-navy" type="submit">Send Enquiry <span class="a"></span></button>
+      <p class="note" id="note" role="status">This is a prototype. Enquiries are not connected yet, so nothing was sent.</p>
+    </form>
+  </div>
+ </div>
+</section>
+
+<section class="team" aria-label="The practice team">
+  <div class="team-in">
+    <div>
+      <h2 id="statement"></h2>
+      <div class="cta" data-rv><a href="our-people.html" class="btn-wh">Meet Our People <span class="a"></span></a><span class="tagx">PRACTICE TEAM MEMBERS TO BE CONFIRMED</span></div>
+    </div>
+    <div class="duo" id="duo" data-rg></div>
+  </div>
+</section>
+
+<section class="rel" aria-label="Related practice areas">
+  <div class="rel-in">
+    <div class="rel-h" data-rv><span>Related Practice Areas</span><i></i></div>
+    <div class="rel-list" id="related" data-rg></div>
+    <div class="cta-row" data-rv><a href="practice-areas.html" class="btn">View all our practice areas <span class="a"></span></a></div>
+  </div>
+</section>
+
+<section class="news" id="newsletter">
+  <div class="npanel" data-rv>
+    <div class="stripes"></div>
+    <div class="h"><h2>Empower your decisions with <em>confidence</em>.</h2><p>Join a community of businesses and high-net-worth individuals receiving expert legal insight, regulatory alerts and market intelligence.</p></div>
+    <form class="nform" id="nexus" novalidate>
+      <div class="field"><input id="email" type="email" placeholder="Enter Email Address *" aria-label="Email address"><button class="btn" type="submit">Subscribe to Nexus by SHQ Legal</button></div>
+      <label class="consent"><input type="checkbox" id="agree"> I agree to receive Nexus and consent to the processing of my data under the Privacy Policy. *</label>
+      <p class="nmsg" id="nmsg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="ft" id="ft"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="shared.js"></script>
+<script src="practice-data.js"></script>
+<script>
+(function(){
+  const S=SHQ, clamp=S.clamp, ALL=SHQ_PRACTICES;
+  const slug=new URLSearchParams(location.search).get('p');
+  const D=ALL.find(x=>x.slug===slug)||ALL[0];
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  S.header('practice'); S.footer();
+  document.title='SHQ Legal — '+D.title+' (Live Prototype)';
+
+  /* ---- content ---- */
+  const hi=document.getElementById('heroImg'); hi.src='img/practice/'+D.slug+'-hero.jpg'; hi.alt=D.title;
+  document.getElementById('crumb').textContent=D.title;
+  // title split into lines that rise in turn
+  const h1=document.getElementById('h1'); h1.textContent=D.title;
+  (function splitLines(){ const words=D.title.split(' '); h1.innerHTML=words.map(w=>'<span class="wd">'+esc(w)+'</span>').join(' ');
+    const lines=[]; let top=null; h1.querySelectorAll('.wd').forEach(w=>{ const t=w.offsetTop; if(t!==top){ lines.push([]); top=t; } lines[lines.length-1].push(w.textContent); });
+    h1.innerHTML=lines.map((l,i)=>'<span class="ln"><span style="animation-delay:'+(i*120+150)+'ms">'+esc(l.join(' '))+'</span></span>').join(''); })();
+  document.getElementById('heroSub').textContent=D.sub;
+  document.querySelector('#lede p').textContent=D.lede;
+  const oi=document.getElementById('ovImgEl'); oi.src='img/practice/'+D.slug+'-band.jpg';
+  document.getElementById('p2').textContent=D.p2;
+  document.getElementById('expect').textContent=D.expect;
+  document.getElementById('p3').textContent=D.p3;
+  document.getElementById('statement').innerHTML=D.statement.split(' ').map(w=>'<span class="w">'+esc(w)+'</span>').join(' ');
+  document.getElementById('duo').innerHTML=D.people.map(p=>'<a class="mem" data-rv href="profile.html?p='+p.slug+'"><div class="im"><img src="img/people/'+p.slug+'.jpg" alt="'+esc(p.name)+'" loading="lazy"></div><div><b>'+esc(p.name)+'</b><span>'+esc(p.title)+'</span></div></a>').join('');
+  const arr='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  document.getElementById('related').innerHTML=D.related.map(r=>'<a class="ra" data-rv href="practice.html?p='+r.slug+'"><div><h3>'+esc(r.title)+'</h3><p>'+esc(r.desc)+'</p></div><span class="circ">'+arr+'</span></a>').join('');
+  document.getElementById('f-area').innerHTML=ALL.map(x=>'<option'+(x.slug===D.slug?' selected':'')+'>'+esc(x.title)+'</option>').join('')+'<option>General Enquiry</option>';
+  document.querySelectorAll('.a').forEach(a=>a.outerHTML=S.ARROW_NE);
+
+  /* ---- sub-practices ---- */
+  const tabs=document.getElementById('tabs'), panel=document.getElementById('panel'), hl=document.getElementById('tabHl'), pbar=document.getElementById('pbar'), sp=document.getElementById('sub');
+  const N=D.subs.length; sp.style.setProperty('--n',N-1);
+  D.subs.forEach((s,i)=>{ const b=document.createElement('button'); b.className='tab'; b.setAttribute('role','tab'); b.innerHTML='<span>'+esc(s.t)+'</span><i aria-hidden="true">→</i>'; tabs.appendChild(b);
+    const g=document.createElement('div'); g.className='pg'; g.setAttribute('role','tabpanel'); g.innerHTML='<h3>'+esc(s.t)+'</h3>'+s.p.filter(Boolean).map(p=>'<p>'+esc(p)+'</p>').join(''); panel.appendChild(g); });
+  const tabEls=[...tabs.querySelectorAll('.tab')], pgs=[...panel.querySelectorAll('.pg')];
+  let cur=-1;
+  function show(i){ if(i===cur) return; const prev=cur; cur=i;
+    tabEls.forEach((t,k)=>{ t.classList.toggle('on',k===i); t.setAttribute('aria-selected',k===i); });
+    const t=tabEls[i]; hl.style.transform='translate3d(0,'+t.offsetTop+'px,0)'; hl.style.height=t.offsetHeight+'px';   // the navy marker travels with the selection
+    pgs.forEach((g,k)=>{ g.classList.remove('out'); if(k===i) g.classList.add('on'); else if(k===prev){ g.classList.remove('on'); g.classList.add('out'); } else g.classList.remove('on'); }); }
+  let pinned=false;
+  function setMode(){ pinned=!S.reduce && innerWidth>1100 && innerHeight>640; sp.classList.toggle('scrolly',pinned); const c=cur; cur=-1; show(c<0?0:c); }
+  function prog(){ const r=sp.getBoundingClientRect(), range=sp.offsetHeight-innerHeight; return clamp(-r.top/range,0,1); }
+  tabEls.forEach((t,i)=>t.addEventListener('click',()=>{
+    if(pinned){ const top=sp.getBoundingClientRect().top+scrollY, range=sp.offsetHeight-innerHeight, y=top+range*(i+.5)/N;
+      if(S.lenis) S.lenis.scrollTo(y,{duration:1.1}); else scrollTo({top:y,behavior:'smooth'}); }
+    else show(i); }));
+  setMode(); addEventListener('resize',setMode);
+  S.onScroll(()=>{ if(!pinned) return; const p=prog(), i=Math.min(N-1,Math.floor(p*N)); show(i); pbar.style.width=((p*N-i)*100).toFixed(1)+'%'; });
+
+  /* ---- scroll choreography ---- */
+  S.smooth(); S.headroom('.hero'); S.reveals();
+  S.ink(document.getElementById('lede'),{from:[27,28,30],lo:0.3});
+  const ov=document.getElementById('ovImg'), team=document.getElementById('statement');
+  if(document.documentElement.classList.contains('motion')){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{threshold:0,rootMargin:'0px 0px -12% 0px'});
+    io.observe(ov); io.observe(team);
+    team.querySelectorAll('.w').forEach((w,i)=>w.style.transitionDelay=(i*45)+'ms');
+  } else { ov.classList.add('in'); team.classList.add('in'); }
+  if(!S.reduce) S.onScroll(()=>{ const r=ov.getBoundingClientRect(), p=clamp((innerHeight-r.top)/(innerHeight+r.height),0,1); oi.style.transform='translate3d(0,'+((p-.5)*-90).toFixed(1)+'px,0)';
+    const hp=clamp(scrollY/innerHeight,0,1); hi.style.translate='0 '+(hp*80).toFixed(1)+'px'; });
+
+  /* ---- forms (prototype) ---- */
+  const f=document.getElementById('enq'), note=document.getElementById('note');
+  f.addEventListener('submit',e=>{ e.preventDefault(); let ok=true;
+    f.querySelectorAll('[required]').forEach(i=>{ const bad=!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value)); i.parentElement.classList.toggle('err',bad); if(bad&&ok){ok=false;i.focus();} });
+    note.classList.toggle('show',ok); });
+  const nf=document.getElementById('nexus'), msg=document.getElementById('nmsg');
+  nf.addEventListener('submit',e=>{ e.preventDefault(); const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('email').value.trim()), ag=document.getElementById('agree').checked;
+    msg.textContent=!ok?'Please enter a valid email address.':!ag?'Please tick the consent box to continue.':'Thank you — you’re on the list for Nexus. (Prototype: nothing was sent.)'; });
+  S.nexusPopup();
+})();
+</script>
+</body>
+</html>

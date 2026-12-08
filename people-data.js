@@ -194,11 +194,11 @@ window.SHQ_PEOPLE=[
 {
 "slug": "gideon",
 "name": "Gideon Disu",
-"title": "Senior Legal Consultant",
+"title": "Senior Associate",
 "group": "Senior Associates",
 "img": "img/people/gideon.jpg",
 "bio": [
-"Gideon Disu is a Legal Practitioner and Senior Legal Consultant at SHQ Legal with expertise in dispute resolution, financial services regulation, corporate and commercial advisory, regulatory compliance, and corporate governance.",
+"Gideon Disu is a Legal Practitioner and Senior Associate at SHQ Legal with expertise in dispute resolution, financial services regulation, corporate and commercial advisory, regulatory compliance, and corporate governance.",
 "He advises financial institutions, corporate organisations, business leaders, and emerging enterprises on complex legal and regulatory matters, delivering practical, commercially focused solutions that align legal strategy with business objectives. His experience spans regulatory investigations, microfinance banking transactions, commercial contract drafting and negotiation, corporate governance, risk management, and regulatory advisory.",
 "Gideon is committed to delivering strategic legal solutions that protect clients' interests while enabling sustainable business growth. He combines strong technical legal expertise with commercial awareness, stakeholder management, and a solution-oriented approach to every engagement.",
 "As a recognised public affairs commentator, he has featured on Television Continental (TVC) and Lagos Television (LTV), providing expert legal and governance analysis on issues of public policy, leadership, and national development."

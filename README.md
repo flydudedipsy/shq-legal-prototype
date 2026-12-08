@@ -13,5 +13,6 @@ Static site (HTML, CSS, JS, images). No build step.
 - `our-people.html` Our People
 - `profile.html?p=lynda` Individual profile (any slug: gbeminiyi, samuel, lynda, donna, uchechukwu, gideon, faith, busola, tosin, ibioku, princewill)
 - `careers.html` Careers
+- `practice.html?p=capital-markets` Practice area page (slugs: capital-markets, financial-services, corporate-commercial, employment, mergers-acquisitions, fintech-digital-assets, real-estate-infrastructure, regulatory-government-relations)
 
 The Nexus newsletter pop-up shows once per visitor. Add `?popup=reset` to a page address to see it again.

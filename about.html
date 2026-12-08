@@ -23,54 +23,87 @@
 .hero h1 em{font-style:italic;color:var(--light-blue)}
 .hero p{font:400 clamp(17px,calc(22 * var(--u)),22px)/1.64 Poppins;color:#f1f4fb}
 
-/* ===== 02 About SHQ Legal ===== */
-.firm{padding:calc(120 * var(--u)) calc(120 * var(--u));}
-.firm-in{display:flex;flex-direction:column;gap:48px}
-.firm h2{font:400 clamp(44px,calc(72 * var(--u)),72px)/1.39 Lora;color:var(--ink-2)}
-.firm-body{display:flex;flex-direction:column;gap:70px}
-.firm-row{display:flex;gap:calc(80 * var(--u));align-items:flex-start}
-.firm-img{flex:0 0 calc(743 * var(--u));aspect-ratio:743/670;border-radius:14px;overflow:hidden;
-  /* stays in view while the copy is read, releases at the end of the section */
-  position:sticky;top:124px}
-.firm-img img{width:100%;height:100%;object-fit:cover}
-.read{flex:1;display:flex;flex-direction:column;gap:32px}
-.read .lead{font:400 clamp(19px,calc(22 * var(--u)),22px)/1.5 Poppins;letter-spacing:-.2px}
-.read .rest{display:flex;flex-direction:column;gap:24px;padding-top:8px;font:300 18px/1.7 Poppins}
-/* progressive reading: colour only, no layout change */
+/* ===== 02 About SHQ Legal: pinned reader; each next paragraph grows out of its preview as you scroll ===== */
+.firm{position:relative;padding:0 var(--pad)}
+.firm.scrolly{height:calc(100vh + 3 * 85vh)}
+.firm-pin{padding:calc(110 * var(--u)) 0;max-width:1438px;margin:0 auto}
+.firm.scrolly .firm-pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 32px;box-sizing:border-box}
+.firm-in{display:flex;flex-direction:column;gap:clamp(24px,4vh,48px)}
+.firm-row{display:flex;gap:96px;align-items:flex-start}
+.firm-left{flex:0 0 min(560px,40%);display:flex;flex-direction:column;gap:32px}
+.firm h2{font:400 clamp(40px,calc(54 * var(--u)),54px)/1.15 Lora;color:var(--ink-2)}
+.firm h2 em{font-style:italic}
+.firm-img{aspect-ratio:4/3;border-radius:20px;overflow:hidden}
+.firm.scrolly .firm-img{aspect-ratio:auto;height:var(--imgH,420px)}
+.firm-img img{width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.reader{flex:1;min-width:0;display:flex;flex-direction:column;gap:28px;padding-top:var(--readTop,40px)}
+.stage{position:relative;width:100%;overflow:hidden;margin-top:-8px;padding-top:8px;box-sizing:content-box}
+.stage .para{position:absolute;left:0;right:0;top:0;margin:0;font-family:Lora,Georgia,serif;font-weight:400;line-height:1.55;color:#1b1c1e;transform-origin:0 0;will-change:transform,opacity,font-size}
+.stage .para.preview{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.rnav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.dots{display:flex;gap:10px;align-items:center}
+.dots button{width:10px;height:10px;border-radius:5px;border:0;padding:0;background:rgba(38,44,96,.25);cursor:pointer;transition:width .35s var(--ease-out),background .35s var(--ease-out)}
+.dots button.on{width:28px;background:var(--navy)}
+.arrs{display:flex;gap:12px}
+.arrs button{width:56px;height:56px;border-radius:28px;border:1px solid rgba(38,44,96,.4);background:transparent;color:var(--navy);display:grid;place-items:center;cursor:pointer;transition:background .25s var(--ease-out),color .25s var(--ease-out),opacity .25s}
+.arrs button.next{background:var(--navy);color:#fff;border-color:var(--navy)}
+.arrs button:hover:not(:disabled){background:var(--navy-hover);color:#fff;border-color:var(--navy-hover)}
+.arrs button:disabled{opacity:.35;cursor:default}
 
 /* ===== 03 Highlights — header row + card grid; atmosphere pinned to the section ===== */
-.hl{position:relative;z-index:1;isolation:isolate;overflow:hidden;background:var(--navy);color:#fff;padding:calc(104 * var(--u)) var(--pad) calc(150 * var(--u))}
+.hl{position:relative;z-index:1;isolation:isolate;overflow:hidden;overflow-x:clip;background:var(--navy);color:#fff;padding:calc(104 * var(--u)) var(--pad) calc(150 * var(--u))}
 .hl .atm{position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(1300px 900px at -8% -12%,rgba(98,118,214,.42),transparent 62%),
              radial-gradient(1100px 720px at 108% 104%,rgba(78,98,200,.34),transparent 60%),
              linear-gradient(180deg,rgba(24,29,73,0) 52%,rgba(24,29,73,.55))}
-.hl-in{display:flex;flex-direction:column;gap:56px;max-width:1438px;margin:0 auto;transform-origin:50% 0;will-change:transform,opacity}
+.hl-in{display:flex;flex-direction:column;gap:48px;max-width:1438px;margin:0 auto}
 .hl .eyebrow-block .rule{background:rgba(255,255,255,.2)}
 .hl .eyebrow{color:#fff}
 .hl-top{display:flex;flex-direction:column;gap:35px}
 .hl-head{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
-.hl-head h2{font:400 clamp(44px,calc(74 * var(--u)),74px)/1.18 Lora;letter-spacing:-1.5px}
+.hl-head h2{font:400 clamp(40px,calc(64 * var(--u)),64px)/1.18 Lora;letter-spacing:-1.5px}
 .hl-head h2 em{font-style:italic;color:var(--light-blue)}
 .hl-head p{width:100%;font:400 clamp(17px,calc(20 * var(--u)),20px)/1.6 Poppins;color:var(--light-blue)}
-.hl-div{height:1px;background:#62709c}
-.hl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.hl-card{min-height:300px;padding:36px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
-  display:flex;flex-direction:column;justify-content:space-between;gap:28px;
-  transition:background-color .35s var(--ease-out),border-color .35s var(--ease-out),opacity var(--d,700ms) var(--ease-out) var(--delay,0ms),transform var(--d,700ms) var(--ease-out) var(--delay,0ms)}
-html.motion .hl-card[data-r]{transition:background-color .35s var(--ease-out),border-color .35s var(--ease-out),opacity var(--d,700ms) var(--ease-out) var(--delay,0ms),transform var(--d,700ms) var(--ease-out) var(--delay,0ms)}
-.hl-card:hover{background:rgba(255,255,255,.09);border-color:rgba(213,231,255,.32)}
-.hl-card p{font:300 18px/1.65 Poppins}
+.hl-headrow{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+.hl-ctrl{display:flex;align-items:center;gap:12px}
+.hl-ctrl button{width:56px;height:56px;border-radius:28px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .25s var(--ease-out),opacity .25s}
+.hl-ctrl button:hover:not(:disabled){background:rgba(255,255,255,.12)}
+.hl-ctrl button:disabled{opacity:.35;cursor:default}
+.hl-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.hl-tabs button{border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;padding:12px 20px;font:400 15px/1.5 Poppins;cursor:pointer;transition:background .25s var(--ease-out),color .25s var(--ease-out)}
+.hl-tabs button:hover{background:rgba(255,255,255,.08)}
+.hl-tabs button[aria-selected="true"]{background:#fff;color:var(--navy);border-color:#fff;font-weight:500}
+.hl-view{overflow:visible;user-select:none;touch-action:pan-y}
+.hl-strip{display:flex;gap:32px;transition:transform .6s var(--ease-out);will-change:transform}
+.hl-card{flex:0 0 calc((100% - 32px)/2);min-height:340px;padding:40px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);
+  display:flex;gap:36px;transition:background-color .25s var(--ease-out),border-color .25s var(--ease-out),opacity .5s var(--ease-out)}
+.hl-card:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.45)}
+.hl-card.peek{opacity:.45}.hl-card.gone{opacity:0}
+.hl-logos{flex:0 0 120px;display:flex;flex-direction:column;gap:12px}
+.hl-logos span{height:56px;border-radius:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font:500 12px Poppins;color:rgba(255,255,255,.65)}
+.hl-txt{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.hl-txt .t{font:500 13px/1.5 Poppins;letter-spacing:2px;color:rgba(255,255,255,.8)}
+.hl-txt h3{margin-top:16px;font:400 clamp(24px,calc(32 * var(--u)),32px)/1.3 Lora}
+.hl-bot{display:flex;justify-content:space-between;align-items:center;gap:16px;font:400 15px/1.5 Poppins;color:rgba(255,255,255,.7)}
+.hl-bot a{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:#fff;white-space:nowrap}
+.hl-cta{display:flex;justify-content:center}
+html.motion .hl-strip .hl-card{translate:72px 0;transition:translate .9s var(--ease-out),background-color .25s var(--ease-out),border-color .25s var(--ease-out),opacity .5s var(--ease-out)}
+html.motion .hl-view.in .hl-card{translate:0 0}
+html.motion .hl-view.in .hl-card:nth-child(2){transition-delay:.12s,0s,0s,0s}
+html.motion .hl-view.in .hl-card:nth-child(n+3){transition-delay:.22s,0s,0s,0s}
+html.motion .hl-view[data-r]{transform:none}
+.btn-wh{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--navy);border-radius:8px;padding:18px 28px;font:600 16px/1.5 Poppins;transition:background .22s var(--ease-out)}
+.btn-wh:hover{background:#eef3fc}
 .tag{align-self:flex-start;border:1px dashed rgba(213,231,255,.6);border-radius:100px;padding:6px 12px;font:500 11px/1.2 Poppins;letter-spacing:2px;color:var(--light-blue)}
 
 /* ===== 04 Philosophy ===== */
-.ph{position:relative;z-index:2;background:var(--paper);border-radius:44px 44px 0 0;margin-top:-44px;box-shadow:0 -28px 60px rgba(12,13,29,.16);padding:calc(120 * var(--u)) var(--pad);display:flex;flex-direction:column;gap:80px}
-/* every section after Highlights sits above it, so the page slides over the pinned band */
+.ph{position:relative;z-index:2;background:var(--paper);padding:calc(120 * var(--u)) var(--pad);display:flex;flex-direction:column;gap:80px}
 .ph~section,.ph~*{position:relative;z-index:2}
 .ph-top{display:flex;flex-direction:column;gap:64px}
 .ph-stack{display:flex;flex-direction:column;gap:77px}
 .ph-label{font:italic 400 28px/1.4 Lora;letter-spacing:-1px;color:var(--navy)}
 .promise{display:flex;flex-direction:column;gap:24px}
-.promise p{font:400 clamp(32px,calc(54 * var(--u)),54px)/1.3 Lora;color:var(--ink-2)}
+.promise p{font:400 clamp(24px,calc(34 * var(--u)),34px)/1.4 Lora;letter-spacing:-1px;color:var(--ink-2)}
 .vm-wrap{display:flex;flex-direction:column;gap:24px}
 .vm-wrap>.line{height:1px;background:#d7dbe5}
 .vm{display:flex;gap:calc(93 * var(--u));align-items:stretch}
@@ -119,7 +152,7 @@ html.motion .sc,html.motion #promiseLine,html.motion #vmBar{will-change:opacity,
 .ct-in{max-width:1438px;margin:0 auto;display:flex;flex-direction:column;gap:48px}
 .ct-h{text-align:center;font:400 clamp(44px,calc(72 * var(--u)),72px)/1.2 Lora;color:var(--ink-2);letter-spacing:-1.5px}
 .ct-h em{font-style:italic;color:var(--navy)}
-.ct-info{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ct-info{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 .ci{background:#fff;border:1px solid #d9dfe9;border-radius:14px;padding:32px 36px;display:flex;flex-direction:column;gap:14px;transition:border-color .3s var(--ease-out),transform .3s var(--ease-out)}
 .ci:hover{border-color:#b9c3d6}
 .ci span{font:500 13px/1.2 Poppins;letter-spacing:3px;color:var(--navy)}
@@ -158,10 +191,9 @@ html.motion .in[data-r],html.motion .in [data-r]{opacity:1;transform:none}
   :root{--pad:40px}
   .nav-links{gap:24px}.nav{gap:24px}
   .firm,.ph,.hl,.ct{padding:80px 40px}
-  .firm-img{aspect-ratio:743/670}
-  .firm-row{flex-direction:column;gap:48px}
-  .firm-img{flex:none;width:100%;max-width:620px;position:static}
-  .hl-grid{grid-template-columns:1fr 1fr}
+    .firm-row{flex-direction:column;gap:40px}
+  .firm-left{flex:none;width:100%;max-width:620px}
+  .reader{padding-top:0}
   .tiles{flex-wrap:wrap}.tile{flex:1 1 calc(50% - 8px);min-height:0}
   .pb{grid-template-columns:1fr}.pb-img{aspect-ratio:820/600}
   .pb-copy{padding:64px 40px}.pb-copy h2{margin:32px 0 0}.btn-white{margin-top:40px}
@@ -184,8 +216,8 @@ html.motion .in[data-r],html.motion .in [data-r]{opacity:1;transform:none}
   .st-row.rev blockquote{order:2}.st-row figure{flex:none;width:100%}
   .grid2{grid-template-columns:1fr;gap:24px}
   .form{padding:28px 20px}
-  .hl-grid{grid-template-columns:1fr}.hl-card{min-height:0}
-  .ph{border-radius:28px 28px 0 0;margin-top:-28px}
+  .hl-card{flex-basis:100%;min-height:0;flex-direction:column;padding:28px}.hl-logos{flex:none;flex-direction:row}.hl-logos span{width:120px}.hl-headrow{flex-direction:column;align-items:flex-start}
+  .reader .para{min-height:0}
   .ft{padding:72px 20px}.ft-cols{flex-direction:column;gap:48px}
 }
 </style>
@@ -209,40 +241,48 @@ html.motion .in[data-r],html.motion .in [data-r]{opacity:1;transform:none}
   </div>
 </section>
 
-<!-- 02 About SHQ Legal — progressive reading reveal (scroll-linked) -->
+<!-- 02 About SHQ Legal — pinned; scrolling grows each next paragraph out of its preview -->
 <section class="firm" id="firm">
+ <div class="firm-pin">
   <div class="firm-in">
     <div class="eyebrow-block"><div class="rule"></div><span class="eyebrow">THE FIRM.</span></div>
-    <div class="firm-body">
-      <h2>About SHQ Legal</h2>
-      <div class="firm-row">
-        <div class="firm-img"><img src="img/about/firm-group.jpg" alt="The SHQ Legal team around the boardroom table"></div>
-        <div class="read" id="read">
-          <p class="lead" data-active-chars="107">SHQ Legal is a premier corporate law firm in Lagos, built to navigate the complexities of modern commerce. Led by strategic leadership and powered by a dedicated team of legal professionals, the firm delivers sophisticated transaction support and regulatory advisory from its base in Lagos. We combine deep technical knowledge with practical market insight to protect assets and advance corporate objectives in high-stakes business environments.</p>
-          <div class="rest">
-            <p>Our practice is grounded in the belief that legal counsel should be a catalyst for business growth. We approach the law through a commercial lens, ensuring that every legal strategy aligns perfectly with our clients' broader business objectives. This commitment to commercial relevance guides our execution, turning complex regulatory frameworks into clear pathways for organizational progress.</p>
-            <p>We serve a sophisticated portfolio of multi-national companies, institutional investors, local entrepreneurs, and high-growth enterprises. Whether guiding an established corporation through intricate regulatory shifts or structuring a transaction for an emerging market leader, we provide the definitive legal backing required to execute business decisions with absolute confidence.</p>
-            <p>Today the firm operates from 8 Norman Williams Street, South-West Ikoyi, Lagos, serving clients across Nigeria and working alongside counsel and counterparties across Africa and internationally. We are registered and regulated by the Securities and Exchange Commission, Nigeria, and we hold ourselves to the standard our clients hire us for: precise work, delivered with speed, that moves their interests forward.</p>
+    <div class="firm-row">
+      <div class="firm-left">
+        <h2>About SHQ <em>Legal</em></h2>
+        <div class="firm-img"><img id="firmImg" src="img/about/firm-event.jpg" alt="SHQ Legal lawyers at The Founding Chapter event"></div>
+      </div>
+      <div class="reader" id="reader" aria-roledescription="carousel" aria-label="About SHQ Legal">
+        <div class="stage" id="stage" aria-live="polite"></div>
+        <div class="rnav">
+          <div class="dots" id="dots" role="tablist" aria-label="Choose a paragraph"></div>
+          <div class="arrs">
+            <button class="prev" id="rPrev" aria-label="Previous paragraph"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12 4.5 6.5 10l5.5 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="next" id="rNext" aria-label="Next paragraph"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M8 4.5l5.5 5.5L8 15.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
         </div>
       </div>
     </div>
   </div>
+ </div>
 </section>
 
-<!-- 03 Highlights — header row, then a 3-up card grid revealed in sequence -->
+<!-- 03 Highlights — practice tabs, two long deal cards at a time, arrows; fades in, no fold-up -->
 <section class="hl" id="highlights">
   <div class="atm" aria-hidden="true"></div>
   <div class="hl-in" id="hl-in">
     <div class="hl-top" data-r style="--from:translate3d(0,16px,0);--d:700ms">
       <div class="eyebrow-block"><div class="rule"></div><span class="eyebrow">TRANSACTION HIGHLIGHTS.</span></div>
-      <div class="hl-head">
-        <h2>Highlights of <em>Our Practice.</em></h2>
-        <p>A selection of the transactions and mandates our lawyers have advised on across the capital markets, financial services and the wider economy.</p>
+      <div class="hl-headrow">
+        <div class="hl-head"><h2>Highlights of <em>Our Practice.</em></h2></div>
+        <div class="hl-ctrl">
+          <button id="hlPrev" aria-label="Previous deals"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12 4.5 6.5 10l5.5 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button id="hlNext" aria-label="Next deals"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M8 4.5l5.5 5.5L8 15.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
       </div>
     </div>
-    <div class="hl-div"></div>
-    <div class="hl-grid" id="hl-grid" data-g></div>
+    <div class="hl-tabs" id="hlTabs" role="tablist" aria-label="Filter by practice area" data-r style="--delay:120ms"></div>
+    <div class="hl-view" data-r style="--d:700ms;--delay:150ms"><div class="hl-strip" id="hlStrip"></div></div>
+    <div class="hl-cta" data-r style="--delay:300ms"><a class="btn-wh" href="https://www.figma.com/proto/QewJ8wtCHSKIVQlqE682Dt/SHQ-Legal-Official?page-id=3764%3A9115&amp;node-id=3764-12903&amp;starting-point-node-id=3764%3A9475&amp;scaling=min-zoom&amp;content-scaling=fixed" target="_blank" rel="noopener">View all deals <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.8 14.2 14.2 5.8M7 5.8h7.2V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </div>
 </section>
 
@@ -272,7 +312,7 @@ html.motion .in[data-r],html.motion .in [data-r]{opacity:1;transform:none}
 
 <!-- 05 The People Behind SHQ -->
 <section class="pb" id="people">
-  <div class="pb-img"><img src="img/about/team.jpg" alt="SHQ Legal lawyers receiving recognition at the Nigerian Legal Awards"></div>
+  <div class="pb-img"><img src="img/about/team-office.jpg" alt="SHQ Legal team in the boardroom"></div>
   <div class="pb-copy">
     <span class="eyebrow">OUR PEOPLE.</span>
     <h2>Behind every solution we deliver is <em>a </em><em class="b">team worth knowing.</em></h2>
@@ -295,7 +335,6 @@ html.motion .in[data-r],html.motion .in [data-r]{opacity:1;transform:none}
   <div class="eyebrow-block"><div class="rule"></div><span class="eyebrow">CONTACT US.</span></div>
   <h2 class="ct-h" data-r style="--from:translate3d(0,16px,0)">Make an <em>Enquiry.</em></h2>
   <div class="ct-info" data-g>
-    <div class="ci" data-r style="--delay:0ms"><span>VISIT US</span><p>8 Norman Williams Street,<br>South-West Ikoyi, Lagos, Nigeria</p></div>
     <div class="ci" data-r style="--delay:90ms"><span>CALL US</span><p><a href="tel:+2349139362545">+234 913 936 2545</a><br><a href="tel:+2349168632124">+234 916 863 2124</a></p></div>
     <div class="ci" data-r style="--delay:180ms"><span>EMAIL US</span><p><a href="mailto:info@shqlegal.com">info@shqlegal.com</a><br>Monday–Friday · 9am–5pm</p></div>
   </div>
@@ -305,8 +344,8 @@ html.motion .in[data-r],html.motion .in [data-r]{opacity:1;transform:none}
           <div class="fld"><label for="f-name">Name *</label><input id="f-name" required placeholder="Your full name" autocomplete="name"><span class="msg">Required field</span></div>
           <div class="fld"><label for="f-email">Email Address *</label><input id="f-email" type="email" required placeholder="you@example.com" autocomplete="email"><span class="msg">Required field</span></div>
           <div class="fld"><label for="f-tel">Telephone/Contact Number *</label><input id="f-tel" type="tel" required placeholder="Contact number" autocomplete="tel"><span class="msg">Required field</span></div>
-          <div class="fld"><label for="f-area">Area of Law</label>
-            <select id="f-area"><option value="" selected disabled>Select an area of law</option><option>Capital Markets Advisory (Equity &amp; Debt)</option><option>Mergers, Acquisitions &amp; Restructuring</option><option>Financial Services</option><option>Fintech &amp; Digital Assets</option><option>Corporate &amp; Commercial Advisory</option><option>Real Estate &amp; Infrastructure</option><option>Employment</option><option>Regulatory &amp; Government Relations</option><option>General Enquiry</option></select></div>
+          <div class="fld"><label for="f-area">Practice Area</label>
+            <select id="f-area"><option value="" selected disabled>Select a practice area</option><option>Capital Markets Advisory (Equity &amp; Debt)</option><option>Mergers, Acquisitions &amp; Restructuring</option><option>Financial Services</option><option>Fintech &amp; Digital Assets</option><option>Corporate &amp; Commercial Advisory</option><option>Real Estate &amp; Infrastructure</option><option>Employment</option><option>Regulatory &amp; Government Relations</option><option>General Enquiry</option></select></div>
           <div class="fld full"><label for="f-msg">Message *</label><textarea id="f-msg" required placeholder="Your message"></textarea><span class="msg">Required field</span></div>
         </div>
         <p class="req">* Required fields</p>
@@ -330,14 +369,106 @@ html.motion .in[data-r],html.motion .in [data-r]{opacity:1;transform:none}
   SHQ.header('about'); SHQ.footer();
   var reduce = SHQ.reduce;
 
-  /* ---------- Highlights: one card per entry, three per row ---------- */
-  var HL=['Advised a [client type, e.g. leading Nigerian financial institution] on a [transaction type, e.g. debt issuance programme] of [approved value or “undisclosed value”] on [market or exchange].',
-    'Acted for [client type] in the [transaction type, e.g. acquisition of a controlling stake] in a [sector] company, including [notable regulatory approval or structuring feature].',
-    'Advised a [client type] on [regulatory or compliance mandate, e.g. licensing and regulatory strategy] before [regulator].',
-    '[Firm-approved highlight to be supplied]','[Firm-approved highlight to be supplied]','[Firm-approved highlight to be supplied]'];
-  document.getElementById('hl-grid').innerHTML=HL.map(function(t,i){
-    return '<article class="hl-card" data-r style="--from:translate3d(0,28px,0);--d:750ms;--delay:'+(i*90)+'ms"><p>'+t+'</p><span class="tag">PENDING APPROVED CONTENT</span></article>';
-  }).join('');
+  /* ---------- About SHQ Legal: one paragraph at a time ---------- */
+  var P=['SHQ Legal is a premier corporate law firm in Lagos, built to navigate the complexities of modern commerce. Led by strategic leadership and powered by a dedicated team of legal professionals, the firm delivers sophisticated transaction support and regulatory advisory from its base in Lagos. We combine deep technical knowledge with practical market insight to protect assets and advance corporate objectives in high-stakes business environments.',
+    "Our practice is grounded in the belief that legal counsel should be a catalyst for business growth. We approach the law through a commercial lens, ensuring that every legal strategy aligns perfectly with our clients' broader business objectives. This commitment to commercial relevance guides our execution, turning complex regulatory frameworks into clear pathways for organizational progress.",
+    'We serve a sophisticated portfolio of multi-national companies, institutional investors, local entrepreneurs, and high-growth enterprises. Whether guiding an established corporation through intricate regulatory shifts or structuring a transaction for an emerging market leader, we provide the definitive legal backing required to execute business decisions with absolute confidence.',
+    'Today the firm operates from 8 Norman Williams Street, South-West Ikoyi, Lagos, serving clients across Nigeria and working alongside counsel and counterparties across Africa and internationally. We are registered and regulated by the Securities and Exchange Commission, Nigeria, and we hold ourselves to the standard our clients hire us for: precise work, delivered with speed, that moves their interests forward.'];
+  /* Reading progress p runs 0 … N-1. Between two paragraphs the current one moves up and fades while the
+     preview below it moves up the same distance and grows to full size, like a page turning on a roller.
+     Scroll drives p while the section is pinned; arrows, dots and swipe go to the matching point. */
+  var stage=document.getElementById('stage'), dotsEl=document.getElementById('dots'), rPrev=document.getElementById('rPrev'), rNext=document.getElementById('rNext'),
+      firm=document.getElementById('firm'), firmImg=document.getElementById('firmImg'), reader=document.getElementById('reader'), N=P.length;
+  var els=P.map(function(t){ var e=document.createElement('p'); e.className='para'; e.textContent=t; stage.appendChild(e); return e; });
+  dotsEl.innerHTML=P.map(function(_,i){ return '<button role="tab" aria-label="Paragraph '+(i+1)+' of '+N+'"></button>'; }).join('');
+  var dots=[].slice.call(dotsEl.children);
+  var BIG=30, SMALL=18, GAP=22, PREV_H=60, H=[];
+  function heights(size){ return els.map(function(e){ e.style.fontSize=size+'px'; e.style.maxHeight='none'; e.style.position='static'; var h=e.offsetHeight; e.style.position=''; return h; }); }
+  var pinned=false;
+  function measure(){
+    SMALL=innerWidth<=760?15:17;
+    var probe=els[0]; probe.style.fontSize=SMALL+'px'; probe.style.position='static'; probe.style.maxHeight='none'; var lh=parseFloat(getComputedStyle(probe).lineHeight)||SMALL*1.55; probe.style.position='';
+    PREV_H=Math.round(lh*2);
+    var max=innerWidth<=760?22:30, min=innerWidth<=760?18:20;
+    if(pinned){
+      // fit the eyebrow, heading, text, preview and controls inside one screen
+      var pin=firm.querySelector('.firm-pin'), cs=getComputedStyle(pin), head=firm.querySelector('.eyebrow-block'), gapIn=parseFloat(getComputedStyle(firm.querySelector('.firm-in')).rowGap)||40;
+      var avail=innerHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-head.offsetHeight-gapIn;
+      var h2=firm.querySelector('.firm h2').offsetHeight, readTop=h2+32;      // text starts level with the top of the photo
+      firm.style.setProperty('--readTop',readTop+'px');
+      var nav=document.querySelector('.rnav').offsetHeight+28;
+      BIG=max; while(BIG>min){ H=heights(BIG); if(readTop+Math.max.apply(null,H)+GAP+PREV_H+nav<=avail) break; BIG-=1; }
+      H=heights(BIG);
+      // photo height in proportion to the reading column, never taller than the screen allows
+      var col=H.reduce(function(a,b){return a+b;},0)/N+GAP+PREV_H+nav;
+      firm.style.setProperty('--imgH',Math.round(SHQ.clamp(col,280,avail-readTop))+'px');
+    } else { BIG=innerWidth<=760?22:Math.max(22,Math.min(30,innerWidth*30/1728)); firm.style.removeProperty('--readTop'); H=heights(BIG); }
+  }
+  var lerp=function(a,b,t){ return a+(b-a)*t; }, ez=function(t){ return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; };
+  var pRaw=0, target=0;
+  function shape(x){ var i=Math.floor(x); return i+SHQ.clamp((x-i-.25)/.5,0,1); }   // each paragraph holds, then hands over mid-slice
+  function tail(j){ return j<N-1?GAP+PREV_H:0; }
+  function render(){
+    var p=Math.min(shape(pRaw),N-1), i=Math.min(Math.floor(p),N-1), g=ez(p-i), step=(H[i]||0)+GAP;
+    els.forEach(function(e,k){ var o=0, y=0, size=BIG, col=0, clip=null;
+      if(k===i){ o=1-g; y=-g*step; }
+      else if(k===i+1){ o=lerp(.85,1,g); y=(1-g)*step; size=lerp(SMALL,BIG,g); col=1-g; clip=lerp(PREV_H,H[k],g*g); }
+      else if(k===i+2){ o=SHQ.clamp((g-.8)/.2,0,1)*.85; y=(H[i+1]||0)+GAP; size=SMALL; col=1; clip=PREV_H; }
+      e.style.opacity=o.toFixed(3); e.style.fontSize=size.toFixed(2)+'px';
+      e.style.transform='translate3d(0,'+y.toFixed(1)+'px,0)'; e.style.color='rgba(27,28,30,'+(1-col*.45).toFixed(3)+')';
+      e.style.maxHeight=clip===null?'none':clip.toFixed(0)+'px'; e.style.overflow=clip===null?'':'hidden';
+      e.classList.toggle('preview',clip!==null&&col>.05); e.setAttribute('aria-hidden',Math.round(p)!==k); e.style.pointerEvents=o<.05?'none':''; });
+    var nextI=Math.min(i+1,N-1);
+    stage.style.height=(lerp(H[i]||0,H[nextI]||0,g)+lerp(tail(i),tail(nextI),g)).toFixed(1)+'px';
+    var a=Math.round(p); dots.forEach(function(d,k){ d.classList.toggle('on',k===a); d.setAttribute('aria-selected',k===a); });
+    rPrev.disabled=a<=0; rNext.disabled=a>=N-1;
+    firmImg.style.transform='scale('+(1.06-p/(N-1)*.06).toFixed(4)+')';
+  }
+  function setMode(){ pinned=!reduce && innerWidth>760 && innerHeight>560; firm.classList.toggle('scrolly',pinned); measure(); render(); }
+  function scrollProgress(){ var r=firm.getBoundingClientRect(), range=firm.offsetHeight-innerHeight; return SHQ.clamp(-r.top/range,0,1)*(N-1); }
+  function goTo(k){ k=SHQ.clamp(k,0,N-1);
+    if(pinned){ var top=firm.getBoundingClientRect().top+scrollY, range=firm.offsetHeight-innerHeight, y=top+range*k/(N-1)+2;
+      if(SHQ.lenis) SHQ.lenis.scrollTo(y,{duration:1.2}); else scrollTo({top:y,behavior:'smooth'}); }
+    else target=k; }
+  rPrev.onclick=function(){ goTo(Math.round(pRaw)-1); }; rNext.onclick=function(){ goTo(Math.round(pRaw)+1); };
+  dots.forEach(function(d,k){ d.onclick=function(){ goTo(k); }; });
+  (function(){ var x0=null; stage.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; },{passive:true});
+    stage.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) goTo(Math.round(pRaw)+(dx<0?1:-1)); x0=null; }); })();
+  setMode(); addEventListener('resize',setMode);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(setMode);
+  (function loop(){ if(pinned) target=scrollProgress();
+    pRaw+= reduce? (target-pRaw) : (target-pRaw)*.16; if(Math.abs(target-pRaw)<.0005) pRaw=target; render(); requestAnimationFrame(loop); })();
+
+  /* ---------- Transaction Highlights: practice tabs, two cards at a time, arrows ---------- */
+  var DETAIL="https://www.figma.com/proto/QewJ8wtCHSKIVQlqE682Dt/SHQ-Legal-Official?page-id=3764%3A9115&node-id=3764-13085&starting-point-node-id=3764%3A9475&scaling=min-zoom&content-scaling=fixed";
+  var TABS=['All','Capital Markets','Financial Services','M&A','Regulatory'], NCARDS=4, tab=0, pos=0;
+  var tabsEl=document.getElementById('hlTabs'), strip=document.getElementById('hlStrip'), hlPrev=document.getElementById('hlPrev'), hlNext=document.getElementById('hlNext');
+  tabsEl.innerHTML=TABS.map(function(t,i){ return '<button role="tab" aria-selected="'+(i===0)+'">'+t+'</button>'; }).join('');
+  var arrow='<svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.8 14.2 14.2 5.8M7 5.8h7.2V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function renderCards(){ var label=tab===0?'[PRACTICE AREA]':'['+TABS[tab].toUpperCase()+']';
+    strip.innerHTML=Array.apply(null,Array(NCARDS)).map(function(){ return '<article class="hl-card"><div class="hl-logos"><span>[Logo]</span><span>[Logo]</span></div><div class="hl-txt"><div><span class="t">'+label+'  ·  [YEAR]</span><h3>[Deal headline from the CMS, two lines at most]</h3></div><div class="hl-bot"><span>[Value, where disclosed]</span><a href="'+DETAIL+'" target="_blank" rel="noopener">Read more '+arrow+'</a></div></div></article>'; }).join(''); }
+  function perView(){ return innerWidth<=760?1:2; }
+  function maxPos(){ return NCARDS-perView(); }
+  function place(){ pos=SHQ.clamp(pos,0,maxPos()); var cards=[].slice.call(strip.children), w=cards[0].offsetWidth+32, pv=perView();
+    strip.style.transform='translate3d('+(-pos*w)+'px,0,0)';
+    cards.forEach(function(c,k){ c.classList.toggle('peek',k>=pos+pv); c.classList.toggle('gone',k<pos); });
+    hlPrev.disabled=pos===0; hlNext.disabled=pos>=maxPos(); }
+  [].forEach.call(tabsEl.children,function(b,i){ b.onclick=function(){ tab=i; pos=0; [].forEach.call(tabsEl.children,function(x,k){ x.setAttribute('aria-selected',k===i); }); renderCards(); place(); }; });
+  hlPrev.onclick=function(){ pos--; place(); }; hlNext.onclick=function(){ pos++; place(); };
+  (function(){ var x0=null; strip.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; },{passive:true});
+    strip.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40){ pos+=dx<0?1:-1; place(); } x0=null; }); })();
+  renderCards(); place(); addEventListener('resize',place);
+  /* side-scroll (trackpad or shift+wheel) and mouse drag move the cards; they also advance on their own while the section is on screen */
+  var view=strip.parentElement, lastUser=0, acc=0, lock=0;
+  function nudge(d){ var np=SHQ.clamp(pos+d,0,maxPos()); if(np!==pos){ pos=np; place(); } lastUser=performance.now(); }
+  view.addEventListener('wheel',function(e){ var dx=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:(e.shiftKey?e.deltaY:0); if(!dx) return;
+    e.preventDefault(); var now=performance.now(); if(now<lock) return; acc+=dx; if(Math.abs(acc)>40){ nudge(acc>0?1:-1); acc=0; lock=now+550; } },{passive:false});
+  (function(){ var x0=null, moved=false; view.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse') return; x0=e.clientX; moved=false; });
+    addEventListener('pointerup',function(e){ if(x0===null) return; var dx=e.clientX-x0; if(Math.abs(dx)>50){ moved=true; nudge(dx<0?1:-1); } x0=null; });
+    view.addEventListener('click',function(e){ if(moved){ e.preventDefault(); moved=false; } },true); view.style.cursor='grab'; })();
+  hlPrev.addEventListener('click',function(){ lastUser=performance.now(); }); hlNext.addEventListener('click',function(){ lastUser=performance.now(); });
+  var onScreen=false; new IntersectionObserver(function(es){ onScreen=es[0].isIntersecting; },{threshold:.45}).observe(document.getElementById('highlights'));
+  if(!reduce) setInterval(function(){ if(!onScreen||document.hidden||performance.now()-lastUser<6000) return; pos=pos>=maxPos()?0:pos+1; place(); },3800);
 
   /* ---------- Values tiles ---------- */
   var V=[['Empathy.','We begin by understanding what is truly at stake for you, because the best legal advice starts with listening, not lecturing.','<path d="M22 37.58S8.25 29.15 5.13 20.53C2.93 14.48 6.78 8.25 13.02 8.25c3.67 0 6.6 2.02 8.98 5.32 2.38-3.3 5.32-5.32 8.98-5.32 6.23 0 10.08 6.23 7.88 12.28C35.75 29.15 22 37.58 22 37.58Z"/>'],
@@ -415,21 +546,6 @@ html.motion .in[data-r],html.motion .in [data-r]{opacity:1;transform:none}
   /* ---------- Smooth scroll, header and the homepage's line-by-line ink reveal ---------- */
   SHQ.smooth();
   SHQ.headroom('.hero');
-
-  /* Highlights stays pinned while the Promise sheet slides up over it */
-  var hl=document.getElementById('highlights'), hlIn=document.getElementById('hl-in'), ph=document.getElementById('promise');
-  var pinOK=function(){ return !reduce && innerWidth>760; };
-  function setPin(){ if(pinOK()){ hl.style.position='sticky'; hl.style.top=Math.min(0,innerHeight-hl.offsetHeight)+'px'; } else { hl.style.position=''; hl.style.top=''; hlIn.style.transform=''; hlIn.style.opacity=''; } }
-  setPin(); addEventListener('resize',setPin);
-  SHQ.onScroll(function(){ if(!pinOK()) return;
-    var t=ph.getBoundingClientRect().top, p=SHQ.clamp((innerHeight-t)/innerHeight,0,1);
-    hlIn.style.transform='translate3d(0,'+(-p*40).toFixed(1)+'px,0) scale('+(1-p*.035).toFixed(4)+')';
-    hlIn.style.opacity=(1-p*.55).toFixed(3);
-  });
-  // same algorithm as the homepage "Who we are" text: each line inks over its own slice of the scroll,
-  // starting when the column's top reaches 78% of the viewport and finishing as its end reaches 42%.
-  // The first line stays active, as in the approved design.
-  SHQ.ink(document.getElementById('read'),{from:[27,28,30],lo:0.4,keepFirst:1});
 
   /* ---------- Form (prototype: inline validation, never "sent") ---------- */
   var f=document.getElementById('enq'), note=document.getElementById('note'), area=document.getElementById('f-area');
