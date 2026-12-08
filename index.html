@@ -85,9 +85,9 @@
 .pcard .dv{height:.5px;background:rgba(217,217,217,.2)}
 .pcard h3{font:400 clamp(22px,calc(28 * var(--u)),28px)/1.4 Lora;letter-spacing:-1px}
 .pcard p{margin-top:16px;font:300 clamp(16px,calc(18 * var(--u)),18px)/1.6 Poppins;color:rgba(255,255,255,.6)}
-.practice .cta{display:flex}
+.practice .cta{display:flex;justify-content:center;padding-right:var(--pad)}
 .practice .btn.light{font-weight:600;letter-spacing:-.5px}
-.railrow{display:flex;align-items:center;gap:23px;max-width:1439px;font:500 16px/1.2 Poppins;letter-spacing:4px;color:rgba(255,255,255,.6)}
+.railrow{display:flex;align-items:center;gap:23px;max-width:1439px;font:500 18px/1.2 Poppins;letter-spacing:4px;color:rgba(255,255,255,.6)}
 .rail{position:relative;flex:1;height:24px;cursor:pointer;touch-action:none}
 .rail::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:rgba(255,255,255,.2);border-radius:2px}
 .rail .prog{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#f7faff;border-radius:2px;transform:scaleX(0);transform-origin:left;box-shadow:0 0 9px 1px rgba(255,255,255,.95)}
@@ -271,7 +271,7 @@
       <p>SHQ Legal is a full-service corporate commercial law firm based in Lagos, Nigeria, registered and regulated by the Securities and Exchange Commission, Nigeria. We are client-centric solutionists who specialise in deploying innovative legal intelligence to deliver excellent results.</p>
       <p>Our lawyers bring decades of combined experience to the transactions, regulatory questions and commercial decisions that shape our clients’ businesses. We work with banks and asset managers, listed companies and founders, investors and institutions, designing customised solutions rather than recycling precedents, and staying with each matter until the result is delivered.</p>
     </div>
-    <a class="tlink" href="about.html" data-rv>Learn More <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.8 14.2 14.2 5.8M7 5.8h7.2V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <div class="cta-row" data-rv><a class="btn" href="about.html">Learn More <span class="a"></span></a></div>
     <div class="aud">
       <div class="rule" data-rv></div>
       <div class="aud-row" data-rg id="aud"></div>
@@ -379,6 +379,7 @@
 (function(){
   const S=SHQ, I=SHQ_ICONS, clamp=S.clamp, reduce=S.reduce, mobile=()=>innerWidth<=760;
   S.header('home'); S.footer();
+  document.querySelectorAll('.who .btn .a').forEach(a=>a.outerHTML=S.ARROW_NE);
   document.getElementById('arr1').outerHTML=S.ARROW_NE; document.getElementById('arr2').outerHTML=S.ARROW_NE;
 
   /* ---------- content ---------- */
