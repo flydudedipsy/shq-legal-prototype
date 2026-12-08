@@ -103,12 +103,13 @@ html.motion .hl-view[data-r]{transform:none}
 .ph-stack{display:flex;flex-direction:column;gap:77px}
 .ph-label{font:italic 400 28px/1.4 Lora;letter-spacing:-1px;color:var(--navy)}
 .promise{display:flex;flex-direction:column;gap:24px}
-.promise p{font:400 clamp(24px,calc(34 * var(--u)),34px)/1.4 Lora;letter-spacing:-1px;color:var(--ink-2)}
+.promise p{font:400 clamp(30px,calc(48 * var(--u)),48px)/1.4 Lora;letter-spacing:0;color:#1b1d23}
+.ph-label{font:500 18px/1.4 Poppins!important;letter-spacing:4px!important;font-style:normal!important;color:var(--navy)!important;text-transform:uppercase}
 .vm-wrap{display:flex;flex-direction:column;gap:24px}
 .vm-wrap>.line{height:1px;background:#d7dbe5}
 .vm{display:flex;gap:calc(93 * var(--u));align-items:stretch}
 .vm .col{flex:1;display:flex;flex-direction:column;gap:24px}
-.vm .col p{font:400 clamp(24px,calc(34 * var(--u)),34px)/1.4 Lora;letter-spacing:-1px}
+.vm .col p{font:400 clamp(24px,calc(34 * var(--u)),34px)/1.4 Lora;letter-spacing:-1px;color:#1b1c1e}
 .vm .bar{flex:0 0 4px;background:var(--navy);transform-origin:50% 0}
 /* scroll-scrubbed elements: JS writes opacity/transform every frame; no CSS transition so they track the scroll exactly */
 html.motion .sc,html.motion #promiseLine,html.motion #vmBar{will-change:opacity,transform}
@@ -292,14 +293,14 @@ html.motion .in[data-r],html.motion .in [data-r]{opacity:1;transform:none}
     <div class="eyebrow-block" style="max-width:1438px"><div class="rule"></div><span class="eyebrow">OUR PROMISE.</span></div>
     <div class="ph-stack">
       <div class="promise" id="promiseLine">
-        <p>An SHQ Client is consistently assured of <em class="i">excellent results</em> through the deployment of our innovative legal solutions.</p>
+        <p>An SHQ Client is consistently assured of excellent results through the deployment of our innovative legal solutions.</p>
       </div>
       <div class="vm-wrap">
         <div class="line"></div>
         <div class="vm" id="vm">
-          <div class="col sc" id="vmVision"><span class="ph-label">Our Vision</span><p>To become Africa’s leading provider of creative business solutions for innovative businesses and individuals.</p></div>
+          <div class="col sc" id="vmVision"><span class="ph-label">OUR VISION</span><p>To become Africa’s leading provider of creative business solutions for innovative businesses and individuals.</p></div>
           <div class="bar" id="vmBar"></div>
-          <div class="col sc" id="vmMission"><span class="ph-label">Our Mission</span><p>To move our clients’ interests forward by designing customised solutions, leveraging experience, talents, and new technologies.</p></div>
+          <div class="col sc" id="vmMission"><span class="ph-label">OUR MISSION</span><p>To move our clients’ interests forward by designing customised solutions, leveraging experience, talents, and new technologies.</p></div>
         </div>
       </div>
     </div>

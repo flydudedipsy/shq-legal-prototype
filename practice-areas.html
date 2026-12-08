@@ -285,8 +285,8 @@
   document.getElementById('prev').addEventListener('click',()=>goTo(cur-1));
   document.getElementById('next').addEventListener('click',()=>goTo(cur===N-1?0:cur+1));   // after the last, go back to the first
   segEls.forEach((s,i)=>s.addEventListener('click',()=>goTo(i)));
-  cards.forEach((c,i)=>{ c.addEventListener('click',e=>{ if(i!==cur){ e.preventDefault(); goTo(i);} });
-    c.addEventListener('keydown',e=>{ if(e.key==='Enter'&&i!==cur) goTo(i); }); });
+  cards.forEach((c,i)=>{ c.addEventListener('click',e=>{ if(e.target.closest('a')) return; location.href='practice.html?p='+SL[i]; });
+    c.addEventListener('keydown',e=>{ if(e.key==='Enter'){ location.href='practice.html?p='+SL[i]; } }); });
   stage.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){goTo(cur===N-1?0:cur+1);e.preventDefault();} if(e.key==='ArrowLeft'){goTo(cur-1);e.preventDefault();} });
 
   /* ---------- Idle advance ----------
